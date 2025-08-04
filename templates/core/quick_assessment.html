@@ -1,0 +1,420 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Quick Norwegian Tax Residency Assessment{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">🚀 Quick Norwegian Tax Residency Assessment</h3>
+                <p class="mb-0">Get instant results without creating an account</p>
+            </div>
+            <div class="card-body">
+                
+                <!-- Initial Direction Question -->
+                <div id="initial-question">
+                    <h5>What type of assessment do you need?</h5>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <div class="card border-success h-100">
+                                <div class="card-body text-center">
+                                    <h6>🛬 Moving to Norway</h6>
+                                    <p class="small">Determine when you become a Norwegian tax resident</p>
+                                    <button class="btn btn-success" onclick="startAssessment('arriving')">
+                                        Start Immigration Assessment
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-primary h-100">
+                                <div class="card-body text-center">
+                                    <h6>🛫 Leaving Norway</h6>
+                                    <p class="small">Determine when your Norwegian tax residency ends</p>
+                                    <button class="btn btn-primary" onclick="startAssessment('leaving')">
+                                        Start Emigration Assessment
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Form Section -->
+                <div id="assessment-form" style="display: none;">
+                    <div id="form-content">
+                        <!-- Dynamic content will be inserted here -->
+                    </div>
+                    
+                    <div class="mt-4">
+                        <button id="back-btn" class="btn btn-outline-secondary" onclick="goBack()" style="display: none;">
+                            ← Back
+                        </button>
+                        <button id="next-btn" class="btn btn-primary" onclick="nextQuestion()" style="display: none;">
+                            Next →
+                        </button>
+                        <button id="restart-btn" class="btn btn-outline-info" onclick="restartAssessment()" style="display: none;">
+                            🔄 Start New Assessment
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div id="results-section" style="display: none;">
+                    <div id="results-content">
+                        <!-- Results will be inserted here -->
+                    </div>
+                    
+                    <div class="mt-4">
+                        <button class="btn btn-outline-info" onclick="restartAssessment()">
+                            🔄 Start New Assessment
+                        </button>
+                        <button class="btn btn-success" onclick="alert('Account creation feature coming soon!')">
+                            📝 Create Account for Detailed Analysis
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let assessmentData = {};
+let currentDirection = null;
+let questionHistory = [];
+
+function startAssessment(direction) {
+    currentDirection = direction;
+    assessmentData = { direction: direction };
+    questionHistory = [];
+    
+    document.getElementById('initial-question').style.display = 'none';
+    document.getElementById('assessment-form').style.display = 'block';
+    
+    if (direction === 'arriving') {
+        showBasicInfoForm();
+    } else if (direction === 'leaving') {
+        showBasicInfoForm();
+    }
+}
+
+function showBasicInfoForm() {
+    let formHtml = '';
+    
+    if (currentDirection === 'arriving') {
+        formHtml = `
+            <h5>🛬 Immigration to Norway Assessment</h5>
+            <div class="mb-3">
+                <label class="form-label">Income Year</label>
+                <select class="form-control" id="income_year" required>
+                    <option value="">Select year...</option>
+                    <option value="2024">2024</option>
+                    <option value="2025">2025</option>
+                    <option value="2026">2026</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Country you're moving from</label>
+                <select class="form-control" id="departure_country" required>
+                    <option value="">Select country...</option>
+                    <option value="Sweden">Sweden</option>
+                    <option value="Denmark">Denmark</option>
+                    <option value="Germany">Germany</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="United States">United States</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Date of arrival in Norway</label>
+                <input type="date" class="form-control" id="arrival_date" required>
+            </div>
+        `;
+    } else {
+        formHtml = `
+            <h5>🛫 Emigration from Norway Assessment</h5>
+            <div class="mb-3">
+                <label class="form-label">Income Year</label>
+                <select class="form-control" id="income_year" required>
+                    <option value="">Select year...</option>
+                    <option value="2024">2024</option>
+                    <option value="2025">2025</option>
+                    <option value="2026">2026</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Country you're moving to</label>
+                <select class="form-control" id="destination_country" required>
+                    <option value="">Select country...</option>
+                    <option value="Sweden">Sweden</option>
+                    <option value="Denmark">Denmark</option>
+                    <option value="Germany">Germany</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="United States">United States</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Date of departure from Norway</label>
+                <input type="date" class="form-control" id="departure_date" required>
+            </div>
+        `;
+    }
+    
+    document.getElementById('form-content').innerHTML = formHtml;
+    document.getElementById('next-btn').style.display = 'inline-block';
+    document.getElementById('next-btn').textContent = 'Continue →';
+}
+
+function nextQuestion() {
+    // Collect current form data
+    const formInputs = document.querySelectorAll('#form-content input, #form-content select');
+    let hasEmptyRequired = false;
+    
+    formInputs.forEach(input => {
+        if (input.hasAttribute('required') && !input.value) {
+            hasEmptyRequired = true;
+            input.classList.add('is-invalid');
+        } else {
+            input.classList.remove('is-invalid');
+            
+            // FIX: Handle boolean values correctly
+            if (input.type === 'radio') {
+                if (input.checked) {
+                    // Convert string 'true'/'false' to actual boolean
+                    assessmentData[input.name] = input.value === 'true';
+                }
+            } else {
+                assessmentData[input.id] = input.value;
+            }
+        }
+    });
+    
+    if (hasEmptyRequired) {
+        alert('Please fill in all required fields.');
+        return;
+    }
+    
+    // Save current state to history
+    questionHistory.push({
+        formContent: document.getElementById('form-content').innerHTML,
+        data: { ...assessmentData }
+    });
+    
+    // Send assessment data to backend
+    submitAssessment();
+}
+
+function submitAssessment() {
+    console.log('Sending assessment data:', assessmentData);
+    
+    fetch("{% url 'core:quick_assessment' %}", {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCookie('csrftoken')
+        },
+        body: JSON.stringify(assessmentData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log('Received response:', data);
+        
+        // FIX: Check recommendation FIRST, then status
+        if (data.recommendation === 'treaty_assessment') {
+            showTreatyOption(data);
+        } else if (data.status === 'needs_info') {
+            showDynamicQuestion(data);
+        } else if (data.status === 'complete') {
+            showResults(data);
+        } else if (data.error) {
+            alert('Error: ' + data.error);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred. Please try again.');
+    });
+}
+
+function showDynamicQuestion(data) {
+    let formHtml = `<h6>${data.question_text}</h6>`;
+    
+    if (data.question_type === 'boolean') {
+        formHtml += `
+            <div class="mb-3">
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="${data.field_name}" id="${data.field_name}_yes" value="true" required>
+                    <label class="form-check-label" for="${data.field_name}_yes">Yes</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="${data.field_name}" id="${data.field_name}_no" value="false" required>
+                    <label class="form-check-label" for="${data.field_name}_no">No</label>
+                </div>
+            </div>
+        `;
+    } else if (data.question_type === 'number') {
+        formHtml += `
+            <div class="mb-3">
+                <input type="number" class="form-control" id="${data.field_name}" min="0" max="365" required>
+                <small class="form-text text-muted">Enter number of days (0-365)</small>
+            </div>
+        `;
+    } else if (data.question_type === 'select' && data.options) {
+        formHtml += `<div class="mb-3"><select class="form-control" id="${data.field_name}" required>`;
+        data.options.forEach(option => {
+            formHtml += `<option value="${option.value}">${option.label}</option>`;
+        });
+        formHtml += `</select></div>`;
+    }
+    
+    document.getElementById('form-content').innerHTML = formHtml;
+    document.getElementById('back-btn').style.display = 'inline-block';
+}
+
+function showResults(data) {
+    let alertClass = 'alert-info';
+    if (data.outcome === 'double_tax_treaty') alertClass = 'alert-warning';
+    else if (data.outcome === 'termination_tax_residency') alertClass = 'alert-success';
+    else if (data.outcome === 'norwegian_residency_only') alertClass = 'alert-success';
+    
+    let resultsHtml = `
+        <div class="alert ${alertClass}">
+            <h5>${data.title}</h5>
+            <p>${data.details}</p>
+            ${data.determining_factor ? `<p><strong>Determining Factor:</strong> ${data.determining_factor}</p>` : ''}
+        </div>
+    `;
+    
+    if (data.recommendation === 'treaty_assessment') {
+        resultsHtml += `
+            <div class="mt-3">
+                <h6>⚖️ Recommended Next Step:</h6>
+                <p>You have double tax residency. Complete a treaty assessment to determine your final tax residence.</p>
+                <button class="btn btn-warning" onclick="startTreatyAssessment(['${data.treaty_countries[0]}', '${data.treaty_countries[1]}'])">
+                    🤝 Start Treaty Assessment
+                </button>
+            </div>
+        `;
+    }
+    
+    document.getElementById('results-content').innerHTML = resultsHtml;
+    document.getElementById('assessment-form').style.display = 'none';
+    document.getElementById('results-section').style.display = 'block';
+}
+
+function showTreatyOption(data) {
+    let resultsHtml = `
+        <div class="alert alert-warning">
+            <h5>${data.title}</h5>
+            <p>${data.details}</p>
+        </div>
+        <div class="mt-3">
+            <h6>⚖️ Treaty Assessment Available:</h6>
+            <p>You have double tax residency between ${data.treaty_countries.join(' and ')}. Would you like to determine your final tax residence using treaty tie-breaker rules?</p>
+            <button class="btn btn-warning" onclick="startTreatyAssessment(['${data.treaty_countries[0]}', '${data.treaty_countries[1]}'])">
+                🤝 Start Treaty Assessment
+            </button>
+            <button class="btn btn-outline-secondary ms-2" onclick="showCurrentResults()">
+                Skip Treaty Assessment
+            </button>
+        </div>
+    `;
+    
+    document.getElementById('form-content').innerHTML = resultsHtml;
+    document.getElementById('next-btn').style.display = 'none';
+    document.getElementById('restart-btn').style.display = 'inline-block';
+}
+
+// Add this missing function
+function showCurrentResults() {
+    // Show final results without treaty assessment
+    let resultsHtml = `
+        <div class="alert alert-warning">
+            <h5>⚖️ Double Tax Residency Status</h5>
+            <p>You have double tax residency. Without a treaty assessment, your final tax residence remains unclear.</p>
+            <p><strong>Recommendation:</strong> Complete a treaty assessment or consult with tax professionals in both countries.</p>
+        </div>
+    `;
+    
+    document.getElementById('results-content').innerHTML = resultsHtml;
+    document.getElementById('assessment-form').style.display = 'none';
+    document.getElementById('results-section').style.display = 'block';
+}
+
+function startTreatyAssessment(countries) {
+    assessmentData.direction = 'treaty';
+    assessmentData.country1 = countries[0];
+    assessmentData.country2 = countries[1];
+    
+    questionHistory = []; // Reset history for treaty assessment
+    
+    let formHtml = `
+        <h5>🤝 Tax Treaty Assessment: ${countries[0]} vs ${countries[1]}</h5>
+        <p class="text-muted">We'll use OECD Model Tax Convention tie-breaker rules to determine your final tax residence.</p>
+        <p class="small text-info">Click "Start Treaty Questions" to begin the tie-breaker analysis.</p>
+    `;
+    
+    document.getElementById('form-content').innerHTML = formHtml;
+    document.getElementById('next-btn').style.display = 'inline-block';
+    document.getElementById('next-btn').textContent = 'Start Treaty Questions →';
+    document.getElementById('restart-btn').style.display = 'none';
+    
+    // FIX: Override the next button to start treaty assessment directly
+    document.getElementById('next-btn').onclick = function() {
+        startTreatyQuestions();
+    };
+}
+
+function startTreatyQuestions() {
+    // Reset the next button to normal behavior
+    document.getElementById('next-btn').onclick = nextQuestion;
+    
+    // Start the treaty assessment by sending current data
+    submitAssessment();
+}
+
+function goBack() {
+    if (questionHistory.length > 0) {
+        const previousState = questionHistory.pop();
+        document.getElementById('form-content').innerHTML = previousState.formContent;
+        assessmentData = { ...previousState.data };
+        
+        if (questionHistory.length === 0) {
+            document.getElementById('back-btn').style.display = 'none';
+        }
+    }
+}
+
+function restartAssessment() {
+    assessmentData = {};
+    currentDirection = null;
+    questionHistory = [];
+    
+    document.getElementById('initial-question').style.display = 'block';
+    document.getElementById('assessment-form').style.display = 'none';
+    document.getElementById('results-section').style.display = 'none';
+    document.getElementById('back-btn').style.display = 'none';
+    document.getElementById('next-btn').style.display = 'none';
+    document.getElementById('restart-btn').style.display = 'none';
+}
+
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+</script>
+{% endblock %}
