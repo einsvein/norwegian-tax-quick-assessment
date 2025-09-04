@@ -37,27 +37,33 @@ def handle_arriving_assessment(data):
     # Extract form data
     income_year = data.get('income_year')
     departure_country = data.get('departure_country')
-    arrival_date = data.get('arrival_date')
-    departure_date_from_origin = data.get('departure_date_from_origin')
+    arrival_date = data.get('arrival_date')  # Optional since we simplified
+    departure_date_from_origin = data.get('departure_date_from_origin')  # Optional since we simplified
     
-    # Basic validation
-    if not all([income_year, departure_country, arrival_date]):
+    # Basic validation - only require income_year and departure_country
+    if not all([income_year, departure_country]):
         return JsonResponse({
             'status': 'incomplete',
             'next_question': 'basic_info',
             'message': 'Vennligst oppgi inntektsår og avreiseland'
         })
     
-    # Parse dates for calculations
-    try:
-        from datetime import datetime
-        arrival_dt = datetime.strptime(arrival_date, '%Y-%m-%d')
-        if departure_date_from_origin:
+    # Parse dates for calculations (optional since we simplified)
+    arrival_dt = None
+    departure_dt = None
+    if arrival_date:
+        try:
+            from datetime import datetime
+            arrival_dt = datetime.strptime(arrival_date, '%Y-%m-%d')
+        except:
+            return JsonResponse({'error': 'Invalid arrival date format'}, status=400)
+    
+    if departure_date_from_origin:
+        try:
+            from datetime import datetime
             departure_dt = datetime.strptime(departure_date_from_origin, '%Y-%m-%d')
-        else:
-            departure_dt = None
-    except:
-        return JsonResponse({'error': 'Invalid date format'}, status=400)
+        except:
+            return JsonResponse({'error': 'Invalid departure date format'}, status=400)
     
     # EXACT SAME LOGIC AS ARRIVING APP - Day counting rules
     days_in_norway_12_months = data.get('days_in_norway_12_months')
@@ -157,11 +163,11 @@ def handle_leaving_assessment(data):
     
     # Extract basic info
     income_year = data.get('income_year')
-    departure_date = data.get('departure_date')
+    departure_date = data.get('departure_date')  # Optional since we simplified
     destination_country = data.get('destination_country')
     
-    # Basic validation
-    if not all([income_year, departure_date, destination_country]):
+    # Basic validation - only require income_year and destination_country
+    if not all([income_year, destination_country]):
         return JsonResponse({
             'status': 'incomplete',
             'next_question': 'basic_info',
