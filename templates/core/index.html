@@ -1,15 +1,16 @@
 
 {% extends 'core/base.html' %}
+{% load i18n %}
 
 {% block content %}
 <div class="row justify-content-center">
     <div class="col-lg-8 text-center">
-        <h1 class="display-4 mb-4">🇳🇴 Norsk Skatteplikt Vurdering</h1>
+        <h1 class="display-4 mb-4">🇳🇴 {% trans "Norwegian Tax Liability Assessment" %}</h1>
         <p class="lead mb-4">
-            Hurtig vurderingsverktøy for å bestemme norsk skatteplikt
+            {% trans "Quick assessment tool to determine Norwegian tax liability" %}
         </p>
         <a href="{% url 'core:quick_assessment' %}" class="btn btn-primary btn-lg">
-            🚀 Start Hurtig Vurdering
+            🚀 {% trans "Start Quick Assessment" %}
         </a>
     </div>
 </div>

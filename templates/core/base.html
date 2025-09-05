@@ -1,19 +1,27 @@
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
 <!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Hurtig Norsk Skatteplikt Vurdering{% endblock %}</title>
+    <title>{% block title %}{% trans "Quick Norwegian Tax Liability Assessment" %}{% endblock %}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
     <nav class="navbar navbar-dark bg-primary">
         <div class="container">
-            <a class="navbar-brand" href="{% url 'core:index' %}">🇳🇴 Norsk Skatteplikt</a>
+            <a class="navbar-brand" href="{% url 'core:index' %}">🇳🇴 {% trans "Norwegian Tax Liability" %}</a>
             <!-- Language switcher -->
             <div class="ms-auto">
-                <a href="?lang=en" class="text-white me-2">English</a>
-                <a href="?lang=no" class="text-white">Norsk</a>
+                <form action="{% url 'set_language' %}" method="post" style="display: inline;">
+                    {% csrf_token %}
+                    <input name="next" type="hidden" value="{{ request.get_full_path }}" />
+                    <select name="language" onchange="this.form.submit()" class="form-select form-select-sm" style="width: auto; display: inline;">
+                        <option value="en" {% if LANGUAGE_CODE == 'en' %}selected{% endif %}>English</option>
+                        <option value="no" {% if LANGUAGE_CODE == 'no' %}selected{% endif %}>Norsk</option>
+                    </select>
+                </form>
             </div>
         </div>
     </nav>

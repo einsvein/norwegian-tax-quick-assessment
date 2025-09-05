@@ -2,6 +2,7 @@ import json
 from django.shortcuts import render
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
+from django.utils.translation import gettext as _
 
 def index(request):
     """Landing page with quick assessment link"""
@@ -22,10 +23,10 @@ def quick_assessment(request):
             elif direction == 'treaty':
                 return handle_treaty_assessment(data)
             else:
-                return JsonResponse({'error': 'Ugyldig retning'}, status=400)
+                return JsonResponse({'error': _('Invalid direction')}, status=400)
                 
         except json.JSONDecodeError:
-            return JsonResponse({'error': 'Ugyldig JSON'}, status=400)
+            return JsonResponse({'error': _('Invalid JSON')}, status=400)
         except Exception as e:
             return JsonResponse({'error': str(e)}, status=500)
     
@@ -45,7 +46,7 @@ def handle_arriving_assessment(data):
         return JsonResponse({
             'status': 'incomplete',
             'next_question': 'basic_info',
-            'message': 'Vennligst oppgi inntektsår og avreiseland'
+            'message': _('Please provide income year and departure country')
         })
     
     # Parse dates for calculations (optional since we simplified)
@@ -56,14 +57,14 @@ def handle_arriving_assessment(data):
             from datetime import datetime
             arrival_dt = datetime.strptime(arrival_date, '%Y-%m-%d')
         except:
-            return JsonResponse({'error': 'Invalid arrival date format'}, status=400)
+            return JsonResponse({'error': _('Invalid arrival date format')}, status=400)
     
     if departure_date_from_origin:
         try:
             from datetime import datetime
             departure_dt = datetime.strptime(departure_date_from_origin, '%Y-%m-%d')
         except:
-            return JsonResponse({'error': 'Invalid departure date format'}, status=400)
+            return JsonResponse({'error': _('Invalid departure date format')}, status=400)
     
     # EXACT SAME LOGIC AS ARRIVING APP - Day counting rules
     days_in_norway_12_months = data.get('days_in_norway_12_months')
@@ -74,7 +75,7 @@ def handle_arriving_assessment(data):
         return JsonResponse({
             'status': 'needs_info',
             'next_question': 'days_12_months',
-            'question_text': 'Hvor mange dager vil du oppholde deg i Norge i 12-månedersperioden fra ankomst?',
+            'question_text': _('How many days will you stay in Norway in the 12-month period from arrival?'),
             'question_type': 'number',
             'field_name': 'days_in_norway_12_months'
         })
@@ -87,7 +88,7 @@ def handle_arriving_assessment(data):
             return JsonResponse({
                 'status': 'needs_info',
                 'next_question': 'departure_residency',
-                'question_text': f'Vil du forbli skattepliktig i {departure_country} mens du er i Norge?',
+                'question_text': _('Will you remain a tax resident in %(country)s while in Norway?') % {'country': departure_country},
                 'question_type': 'boolean',
                 'field_name': 'resident_departure_country'
             })
@@ -97,8 +98,8 @@ def handle_arriving_assessment(data):
             return JsonResponse({
                 'status': 'complete',
                 'outcome': 'double_tax_treaty',
-                'title': '⚖️ Dobbel Skatteplikt Oppdaget',
-                'details': f'Du vil være norsk skattepliktig (183+ dager) OG forbli skattepliktig i {departure_country}.',
+                'title': _('⚖️ Double Tax Liability Detected'),
+                'details': _('You will be Norwegian tax resident (183+ days) AND remain tax resident in %(country)s.') % {'country': departure_country},
                 'recommendation': 'treaty_assessment',
                 'treaty_countries': ['Norway', departure_country]
             })
@@ -107,8 +108,8 @@ def handle_arriving_assessment(data):
             return JsonResponse({
                 'status': 'complete',
                 'outcome': 'norwegian_residency_only',
-                'title': '🇳🇴 Kun Norsk Skatteplikt',
-                'details': f'Du vil bli norsk skattepliktig ({days_in_norway_12_months} dager ≥ 183) og vil ikke forbli skattepliktig i {departure_country}.'
+                'title': _('🇳🇴 Norwegian Tax Liability Only'),
+                'details': _('You will become Norwegian tax resident (%(days)s days ≥ 183) and will not remain tax resident in %(country)s.') % {'days': days_in_norway_12_months, 'country': departure_country}
             })
     
     # Check 36-month rule if 12-month rule not met
@@ -116,7 +117,7 @@ def handle_arriving_assessment(data):
         return JsonResponse({
             'status': 'needs_info',
             'next_question': 'days_36_months',
-            'question_text': 'Hvor mange dager vil du oppholde deg i Norge i 36-månedersperioden fra ankomst?',
+            'question_text': _('How many days will you stay in Norway in the 36-month period from arrival?'),
             'question_type': 'number',
             'field_name': 'days_in_norway_36_months'
         })
@@ -128,7 +129,7 @@ def handle_arriving_assessment(data):
             return JsonResponse({
                 'status': 'needs_info',
                 'next_question': 'departure_residency',
-                'question_text': f'Vil du forbli skattepliktig i {departure_country} mens du er i Norge?',
+                'question_text': _('Will you remain a tax resident in %(country)s while in Norway?') % {'country': departure_country},
                 'question_type': 'boolean',
                 'field_name': 'resident_departure_country'
             })
@@ -137,8 +138,8 @@ def handle_arriving_assessment(data):
             return JsonResponse({
                 'status': 'complete',
                 'outcome': 'double_tax_treaty',
-                'title': '⚖️ Dobbel Skatteplikt Oppdaget',
-                'details': f'Du vil være norsk skattepliktig (270+ dager i 36 måneder) OG forbli skattepliktig i {departure_country}.',
+                'title': _('⚖️ Double Tax Liability Detected'),
+                'details': _('You will be Norwegian tax resident (270+ days in 36 months) AND remain tax resident in %(country)s.') % {'country': departure_country},
                 'recommendation': 'treaty_assessment',
                 'treaty_countries': ['Norway', departure_country]
             })
@@ -146,34 +147,34 @@ def handle_arriving_assessment(data):
             return JsonResponse({
                 'status': 'complete',
                 'outcome': 'norwegian_residency_only',
-                'title': '🇳🇴 Kun Norsk Skatteplikt',
-                'details': f'Du vil bli norsk skattepliktig ({days_in_norway_36_months} dager ≥ 270 i 36 måneder) og vil ikke forbli skattepliktig i {departure_country}.'
+                'title': _('🇳🇴 Norwegian Tax Liability Only'),
+                'details': _('You will become Norwegian tax resident (%(days)s days ≥ 270 in 36 months) and will not remain tax resident in %(country)s.') % {'days': days_in_norway_36_months, 'country': departure_country}
             })
     else:
         # Limited tax liability only
         return JsonResponse({
             'status': 'complete',
             'outcome': 'limited_tax_liability',
-            'title': '🏠 Kun Begrenset Skatteplikt',
-            'details': f'Du vil ikke bli norsk skattepliktig ({days_in_norway_12_months} dager < 183, {days_in_norway_36_months} dager < 270).'
+            'title': _('🏠 Limited Tax Liability Only'),
+            'details': _('You will not become Norwegian tax resident (%(days12)s days < 183, %(days36)s days < 270).') % {'days12': days_in_norway_12_months, 'days36': days_in_norway_36_months}
         })
 
 def handle_leaving_assessment(data):
     """Handle leaving Norway assessment with exact same logic as leaving app"""
-    
+
     # Extract basic info
     income_year = data.get('income_year')
     departure_date = data.get('departure_date')  # Optional since we simplified
     destination_country = data.get('destination_country')
-    
+
     # Basic validation - only require income_year and destination_country
     if not all([income_year, destination_country]):
         return JsonResponse({
             'status': 'incomplete',
             'next_question': 'basic_info',
-            'message': 'Vennligst oppgi inntektsår og destinasjonsland'
+            'message': _('Please provide income year and destination country')
         })
-    
+
     # EXACT SAME LOGIC AS LEAVING APP
     # Step 1: Permanent or temporary move?
     stay_permanent = data.get('stay_permanent')
@@ -181,15 +182,15 @@ def handle_leaving_assessment(data):
         return JsonResponse({
             'status': 'needs_info',
             'next_question': 'stay_permanent',
-            'question_text': 'Er flyttingen din til utlandet permanent?',
+            'question_text': _('Is your move abroad permanent?'),
             'question_type': 'boolean',
             'field_name': 'stay_permanent'
         })
-    
-    # FIX: Convert string to boolean if needed
+
+    # Convert string to boolean if needed
     if isinstance(stay_permanent, str):
         stay_permanent = stay_permanent.lower() == 'true'
-    
+
     if not stay_permanent:
         # Temporary move - Norwegian residency continues
         resident_other_country = data.get('resident_other_country')
@@ -197,21 +198,21 @@ def handle_leaving_assessment(data):
             return JsonResponse({
                 'status': 'needs_info',
                 'next_question': 'other_residency',
-                'question_text': f'Vil du bli skattepliktig i {destination_country}?',
+                'question_text': _('Will you become tax resident in %(country)s?') % {'country': destination_country},
                 'question_type': 'boolean',
                 'field_name': 'resident_other_country'
             })
-        
-        # FIX: Convert string to boolean if needed
+
+        # Convert string to boolean if needed
         if isinstance(resident_other_country, str):
             resident_other_country = resident_other_country.lower() == 'true'
-        
+
         if resident_other_country:
             return JsonResponse({
                 'status': 'complete',
                 'outcome': 'double_tax_treaty',
-                'title': '⚖️ Dobbel Skatteplikt (Midlertidig Flytting)',
-                'details': f'Norsk skatteplikt fortsetter (midlertidig flytting) OG du blir skattepliktig i {destination_country}.',
+                'title': _('⚖️ Double Tax Liability (Temporary Move)'),
+                'details': _('Norwegian tax residency continues (temporary move) AND you become tax resident in %(country)s.') % {'country': destination_country},
                 'recommendation': 'treaty_assessment',
                 'treaty_countries': ['Norway', destination_country]
             })
@@ -219,34 +220,34 @@ def handle_leaving_assessment(data):
             return JsonResponse({
                 'status': 'complete',
                 'outcome': 'continuing_norwegian_residency_single',
-                'title': '🇳🇴 Norsk Skatteplikt Fortsetter',
-                'details': f'Din norske skatteplikt fortsetter (midlertidig flytting) og du vil ikke bli skattepliktig i {destination_country}.'
+                'title': _('🇳🇴 Norwegian Tax Residency Continues'),
+                'details': _('Your Norwegian tax residency continues (temporary move) and you will not become tax resident in %(country)s.') % {'country': destination_country}
             })
-    
+
     # Permanent move - complex decision tree
     resident_10_years = data.get('resident_10_years')
     if resident_10_years is None:
         return JsonResponse({
             'status': 'needs_info',
             'next_question': 'residency_duration',
-            'question_text': 'Har du vært norsk skattepliktig i mer enn 10 år?',
+            'question_text': _('Have you been Norwegian tax resident for more than 10 years?'),
             'question_type': 'boolean',
             'field_name': 'resident_10_years'
         })
-    
+
     days_in_norway = data.get('days_in_norway')
     if days_in_norway is None:
         return JsonResponse({
             'status': 'needs_info',
             'next_question': 'days_in_norway',
-            'question_text': f'Hvor mange dager vil du oppholde deg i Norge i {income_year}?',
+            'question_text': _('How many days will you stay in Norway in %(year)s?') % {'year': income_year},
             'question_type': 'number',
             'field_name': 'days_in_norway'
         })
-    
+
     # Follow the exact leaving app decision tree
     days_in_norway = int(days_in_norway)
-    
+
     if resident_10_years:
         # More than 10 years resident
         if days_in_norway > 61:
@@ -256,17 +257,17 @@ def handle_leaving_assessment(data):
                 return JsonResponse({
                     'status': 'needs_info',
                     'next_question': 'other_residency',
-                    'question_text': f'Vil du bli skattepliktig i {destination_country}?',
+                    'question_text': _('Will you become tax resident in %(country)s?') % {'country': destination_country},
                     'question_type': 'boolean',
                     'field_name': 'resident_other_country'
                 })
-            
+
             if resident_other_country:
                 return JsonResponse({
                     'status': 'complete',
                     'outcome': 'double_tax_treaty',
-                    'title': '⚖️ Dobbel Skatteplikt',
-                    'details': f'Norsk skatteplikt fortsetter (>61 dager, >10 år) OG du blir skattepliktig i {destination_country}.',
+                    'title': _('⚖️ Double Tax Liability'),
+                    'details': _('Norwegian tax residency continues (>61 days, >10 years) AND you become tax resident in %(country)s.') % {'country': destination_country},
                     'recommendation': 'treaty_assessment',
                     'treaty_countries': ['Norway', destination_country]
                 })
@@ -274,8 +275,8 @@ def handle_leaving_assessment(data):
                 return JsonResponse({
                     'status': 'complete',
                     'outcome': 'continuing_norwegian_residency_single',
-                    'title': '🇳🇴 Norsk Skatteplikt Fortsetter',
-                    'details': f'Norsk skatteplikt fortsetter (>61 dager, >10 år) og du vil ikke bli skattepliktig i {destination_country}.'
+                    'title': _('🇳🇴 Norwegian Tax Residency Continues'),
+                    'details': _('Norwegian tax residency continues (>61 days, >10 years) and you will not become tax resident in %(country)s.') % {'country': destination_country}
                 })
         else:
             # ≤61 days - check home access
@@ -284,11 +285,11 @@ def handle_leaving_assessment(data):
                 return JsonResponse({
                     'status': 'needs_info',
                     'next_question': 'home_access',
-                    'question_text': 'Vil du ha tilgang til bolig i Norge?',
+                    'question_text': _('Will you have access to a home in Norway?'),
                     'question_type': 'boolean',
                     'field_name': 'access_to_home'
                 })
-            
+
             if access_to_home:
                 # Has home access - continues as resident
                 resident_other_country = data.get('resident_other_country')
@@ -296,17 +297,17 @@ def handle_leaving_assessment(data):
                     return JsonResponse({
                         'status': 'needs_info',
                         'next_question': 'other_residency',
-                        'question_text': f'Vil du bli skattepliktig i {destination_country}?',
+                        'question_text': _('Will you become tax resident in %(country)s?') % {'country': destination_country},
                         'question_type': 'boolean',
                         'field_name': 'resident_other_country'
                     })
-                
+
                 if resident_other_country:
                     return JsonResponse({
                         'status': 'complete',
                         'outcome': 'double_tax_treaty',
-                        'title': '⚖️ Dobbel Skatteplikt',
-                        'details': f'Norsk skatteplikt fortsetter (tilgang til bolig, >10 år) OG du blir skattepliktig i {destination_country}.',
+                        'title': _('⚖️ Double Tax Liability'),
+                        'details': _('Norwegian tax residency continues (home access, >10 years) AND you become tax resident in %(country)s.') % {'country': destination_country},
                         'recommendation': 'treaty_assessment',
                         'treaty_countries': ['Norway', destination_country]
                     })
@@ -314,8 +315,8 @@ def handle_leaving_assessment(data):
                     return JsonResponse({
                         'status': 'complete',
                         'outcome': 'continuing_norwegian_residency_single',
-                        'title': '🇳🇴 Norsk Skatteplikt Fortsetter',
-                        'details': f'Norsk skatteplikt fortsetter (tilgang til bolig, >10 år) og du vil ikke bli skattepliktig i {destination_country}.'
+                        'title': _('🇳🇴 Norwegian Tax Residency Continues'),
+                        'details': _('Norwegian tax residency continues (home access, >10 years) and you will not become tax resident in %(country)s.') % {'country': destination_country}
                     })
             else:
                 # No home access - check 3-year rule
@@ -324,11 +325,11 @@ def handle_leaving_assessment(data):
                     return JsonResponse({
                         'status': 'needs_info',
                         'next_question': 'three_year_rule',
-                        'question_text': 'Vil du oppholde deg >61 dager eller ha tilgang til bolig i Norge i løpet av de 3 årene etter flytting?',
+                        'question_text': _('Will you stay more than 61 days or have access to a home in Norway during the 3 years after moving?'),
                         'question_type': 'boolean',
                         'field_name': 'days_home_three_years'
                     })
-                
+
                 if days_home_three_years:
                     # 3-year connection - continues
                     resident_other_country = data.get('resident_other_country')
@@ -336,17 +337,17 @@ def handle_leaving_assessment(data):
                         return JsonResponse({
                             'status': 'needs_info',
                             'next_question': 'other_residency',
-                            'question_text': f'Vil du bli skattepliktig i {destination_country}?',
+                            'question_text': _('Will you become tax resident in %(country)s?') % {'country': destination_country},
                             'question_type': 'boolean',
                             'field_name': 'resident_other_country'
                         })
-                    
+
                     if resident_other_country:
                         return JsonResponse({
                             'status': 'complete',
                             'outcome': 'double_tax_treaty',
-                            'title': '⚖️ Dobbel Skatteplikt',
-                            'details': f'Norsk skatteplikt fortsetter (3-års tilknytning, >10 år) OG du blir skattepliktig i {destination_country}.',
+                            'title': _('⚖️ Double Tax Liability'),
+                            'details': _('Norwegian tax residency continues (3-year connection, >10 years) AND you become tax resident in %(country)s.') % {'country': destination_country},
                             'recommendation': 'treaty_assessment',
                             'treaty_countries': ['Norway', destination_country]
                         })
@@ -354,16 +355,16 @@ def handle_leaving_assessment(data):
                         return JsonResponse({
                             'status': 'complete',
                             'outcome': 'continuing_norwegian_residency_single',
-                            'title': '🇳🇴 Norsk Skatteplikt Fortsetter',
-                            'details': f'Norsk skatteplikt fortsetter (3-års tilknytning, >10 år) og du vil ikke bli skattepliktig i {destination_country}.'
+                            'title': _('🇳🇴 Norwegian Tax Residency Continues'),
+                            'details': _('Norwegian tax residency continues (3-year connection, >10 years) and you will not become tax resident in %(country)s.') % {'country': destination_country}
                         })
                 else:
                     # Residency terminates
                     return JsonResponse({
                         'status': 'complete',
                         'outcome': 'termination_tax_residency',
-                        'title': '✅ Norsk Skatteplikt Opphører',
-                        'details': f'Din norske skatteplikt opphører (≤61 dager, ingen tilgang til bolig, ingen 3-års tilknytning, >10 år bosatt).'
+                        'title': _('✅ Norwegian Tax Residency Terminates'),
+                        'details': _('Your Norwegian tax residency terminates (≤61 days, no access to home, no 3-year connection, >10 years resident).')
                     })
     else:
         # ≤10 years resident
@@ -374,17 +375,17 @@ def handle_leaving_assessment(data):
                 return JsonResponse({
                     'status': 'needs_info',
                     'next_question': 'other_residency',
-                    'question_text': f'Vil du bli skattepliktig i {destination_country}?',
+                    'question_text': _('Will you become tax resident in %(country)s?') % {'country': destination_country},
                     'question_type': 'boolean',
                     'field_name': 'resident_other_country'
                 })
-            
+
             if resident_other_country:
                 return JsonResponse({
                     'status': 'complete',
                     'outcome': 'double_tax_treaty',
-                    'title': '⚖️ Dobbel Skatteplikt',
-                    'details': f'Norsk skatteplikt fortsetter (>61 dager, ≤10 år) OG du blir skattepliktig i {destination_country}.',
+                    'title': _('⚖️ Double Tax Liability'),
+                    'details': _('Norwegian tax residency continues (>61 days, ≤10 years) AND you become tax resident in %(country)s.') % {'country': destination_country},
                     'recommendation': 'treaty_assessment',
                     'treaty_countries': ['Norway', destination_country]
                 })
@@ -392,8 +393,8 @@ def handle_leaving_assessment(data):
                 return JsonResponse({
                     'status': 'complete',
                     'outcome': 'continuing_norwegian_residency_single',
-                    'title': '🇳🇴 Norsk Skatteplikt Fortsetter',
-                    'details': f'Norsk skatteplikt fortsetter (>61 dager, ≤10 år) og du vil ikke bli skattepliktig i {destination_country}.'
+                    'title': _('🇳🇴 Norwegian Tax Residency Continues'),
+                    'details': _('Norwegian tax residency continues (>61 days, ≤10 years) and you will not become tax resident in %(country)s.') % {'country': destination_country}
                 })
         else:
             # ≤61 days - check home access
@@ -402,11 +403,11 @@ def handle_leaving_assessment(data):
                 return JsonResponse({
                     'status': 'needs_info',
                     'next_question': 'home_access',
-                    'question_text': 'Vil du ha tilgang til bolig i Norge?',
+                    'question_text': _('Will you have access to a home in Norway?'),
                     'question_type': 'boolean',
                     'field_name': 'access_to_home'
                 })
-            
+
             if access_to_home:
                 # Has home access - continues
                 resident_other_country = data.get('resident_other_country')
@@ -414,17 +415,17 @@ def handle_leaving_assessment(data):
                     return JsonResponse({
                         'status': 'needs_info',
                         'next_question': 'other_residency',
-                        'question_text': f'Vil du bli skattepliktig i {destination_country}?',
+                        'question_text': _('Will you become tax resident in %(country)s?') % {'country': destination_country},
                         'question_type': 'boolean',
                         'field_name': 'resident_other_country'
                     })
-                
+
                 if resident_other_country:
                     return JsonResponse({
                         'status': 'complete',
                         'outcome': 'double_tax_treaty',
-                        'title': '⚖️ Dobbel Skatteplikt',
-                        'details': f'Norsk skatteplikt fortsetter (tilgang til bolig, ≤10 år) OG du blir skattepliktig i {destination_country}.',
+                        'title': _('⚖️ Double Tax Liability'),
+                        'details': _('Norwegian tax residency continues (home access, ≤10 years) AND you become tax resident in %(country)s.') % {'country': destination_country},
                         'recommendation': 'treaty_assessment',
                         'treaty_countries': ['Norway', destination_country]
                     })
@@ -432,16 +433,16 @@ def handle_leaving_assessment(data):
                     return JsonResponse({
                         'status': 'complete',
                         'outcome': 'continuing_norwegian_residency_single',
-                        'title': '🇳🇴 Norsk Skatteplikt Fortsetter',
-                        'details': f'Norsk skatteplikt fortsetter (tilgang til bolig, ≤10 år) og du vil ikke bli skattepliktig i {destination_country}.'
+                        'title': _('🇳🇴 Norwegian Tax Residency Continues'),
+                        'details': _('Norwegian tax residency continues (home access, ≤10 years) and you will not become tax resident in %(country)s.') % {'country': destination_country}
                     })
             else:
                 # Residency terminates
                 return JsonResponse({
                     'status': 'complete',
                     'outcome': 'termination_tax_residency',
-                    'title': '✅ Norsk Skatteplikt Opphører',
-                    'details': f'Din norske skatteplikt opphører (≤61 dager, ingen tilgang til bolig, ≤10 år bosatt).'
+                    'title': _('✅ Norwegian Tax Residency Terminates'),
+                    'details': _('Your Norwegian tax residency terminates (≤61 days, no access to home, ≤10 years resident).')
                 })
 
 def handle_treaty_assessment(data):
@@ -452,7 +453,7 @@ def handle_treaty_assessment(data):
     country2 = data.get('country2')
     
     if not country2:
-        return JsonResponse({'error': 'Partner country required for treaty assessment'}, status=400)
+        return JsonResponse({'error': _('Partner country required for treaty assessment')}, status=400)
     
     # EXACT SAME LOGIC AS TREATY APP - OECD tie-breaker rules
     permanent_home_treaty = data.get('permanent_home_treaty')
@@ -460,15 +461,15 @@ def handle_treaty_assessment(data):
         return JsonResponse({
             'status': 'needs_info',
             'next_question': 'permanent_home',
-            'question_text': f'I hvilket land har du et fast hjem tilgjengelig?',
+            'question_text': _('In which country do you have a permanent home available?'),
             'question_type': 'select',
             'field_name': 'permanent_home_treaty',
             'options': [
-                {'value': '', 'label': 'Velg...'},
-                {'value': 'norway', 'label': 'Kun Norge'},
-                {'value': country2.lower(), 'label': f'Kun {country2}'},
-                {'value': 'both', 'label': 'Begge land'},
-                {'value': 'none', 'label': 'Ingen av landene'}
+                {'value': '', 'label': _('Select...')},
+                {'value': 'norway', 'label': _('Norway only')},
+                {'value': country2.lower(), 'label': _('Only %(country)s') % {'country': country2}},
+                {'value': 'both', 'label': _('Both countries')},
+                {'value': 'none', 'label': _('Neither country')}
             ]
         })
     
@@ -477,17 +478,17 @@ def handle_treaty_assessment(data):
         return JsonResponse({
             'status': 'complete',
             'outcome': 'norway_resident',
-            'title': '🇳🇴 Norsk Skattepliktig (Traktat)',
-            'details': f'Du anses som norsk skattepliktig under Norge-{country2} skatteavtalen (fast hjem kun i Norge).',
-            'determining_factor': 'Permanent Home'
+        'title': _('🇳🇴 Norwegian Tax Resident (Treaty)'),
+        'details': _('You are considered a Norwegian tax resident under the Norway-%(country)s tax treaty (permanent home only in Norway).') % {'country': country2},
+        'determining_factor': _('Permanent Home')
         })
     elif permanent_home_treaty == country2.lower():
         return JsonResponse({
             'status': 'complete',
             'outcome': 'other_country_resident',
-            'title': f'🏠 {country2} Skattepliktig (Traktat)',
-            'details': f'Du anses som {country2} skattepliktig under Norge-{country2} skatteavtalen (fast hjem kun i {country2}).',
-            'determining_factor': 'Permanent Home'
+        'title': _('🏠 %(country)s Tax Resident (Treaty)') % {'country': country2},
+        'details': _('You are considered a %(country)s tax resident under the Norway-%(country)s tax treaty (permanent home only in %(country)s).') % {'country': country2},
+        'determining_factor': _('Permanent Home')
         })
     
     # Need to proceed to center of vital interests
@@ -496,14 +497,14 @@ def handle_treaty_assessment(data):
         return JsonResponse({
             'status': 'needs_info',
             'next_question': 'vital_interests',
-            'question_text': f'I hvilket land er ditt livssentrum (nærmeste personlige og økonomiske relasjoner)?',
+            'question_text': _('In which country is your center of vital interests (closest personal and economic relations)?'),
             'question_type': 'select',
             'field_name': 'center_of_vital_interests',
             'options': [
-                {'value': '', 'label': 'Velg...'},
-                {'value': 'norway', 'label': 'Norge'},
+                {'value': '', 'label': _('Select...')},
+                {'value': 'norway', 'label': _('Norway')},
                 {'value': country2.lower(), 'label': country2},
-                {'value': 'unclear', 'label': 'Kan ikke fastslås'}
+                {'value': 'unclear', 'label': _('Cannot be determined')}
             ]
         })
     
@@ -512,17 +513,17 @@ def handle_treaty_assessment(data):
         return JsonResponse({
             'status': 'complete',
             'outcome': 'norway_resident',
-            'title': '🇳🇴 Norsk Skattepliktig (Traktat)',
-            'details': f'Du anses som norsk skattepliktig under Norge-{country2} skatteavtalen (livssentrum i Norge).',
-            'determining_factor': 'Livssentrum'
+        'title': _('🇳🇴 Norwegian Tax Resident (Treaty)'),
+        'details': _('You are considered a Norwegian tax resident under the Norway-%(country)s tax treaty (center of vital interests in Norway).') % {'country': country2},
+        'determining_factor': _('Center of Vital Interests')
         })
     elif center_of_vital_interests == country2.lower():
         return JsonResponse({
             'status': 'complete',
             'outcome': 'other_country_resident',
-            'title': f'🏠 {country2} Skattepliktig (Traktat)',
-            'details': f'Du anses som {country2} skattepliktig under Norge-{country2} skatteavtalen (livssentrum i {country2}).',
-            'determining_factor': 'Livssentrum'
+        'title': _('🏠 %(country)s Tax Resident (Treaty)') % {'country': country2},
+        'details': _('You are considered a %(country)s tax resident under the Norway-%(country)s tax treaty (center of vital interests in %(country)s).') % {'country': country2},
+        'determining_factor': _('Center of Vital Interests')
         })
     
     # Need to proceed to habitual abode
@@ -531,14 +532,14 @@ def handle_treaty_assessment(data):
         return JsonResponse({
             'status': 'needs_info',
             'next_question': 'habitual_abode',
-            'question_text': f'I hvilket land har du vanlig oppholdssted (hvor du vanligvis bor)?',
+            'question_text': _('In which country is your habitual abode (where you usually live)?'),
             'question_type': 'select',
             'field_name': 'habitual_abode',
             'options': [
-                {'value': '', 'label': 'Velg...'},
-                {'value': 'norway', 'label': 'Norge'},
+                {'value': '', 'label': _('Select...')},
+                {'value': 'norway', 'label': _('Norway')},
                 {'value': country2.lower(), 'label': country2},
-                {'value': 'unclear', 'label': 'Kan ikke fastslås'}
+                {'value': 'unclear', 'label': _('Cannot be determined')}
             ]
         })
     
@@ -547,17 +548,17 @@ def handle_treaty_assessment(data):
         return JsonResponse({
             'status': 'complete',
             'outcome': 'norway_resident',
-            'title': '🇳🇴 Norsk Skattepliktig (Traktat)',
-            'details': f'Du anses som norsk skattepliktig under Norge-{country2} skatteavtalen (vanlig oppholdssted i Norge).',
-            'determining_factor': 'Vanlig Oppholdssted'
+        'title': _('🇳🇴 Norwegian Tax Resident (Treaty)'),
+        'details': _('You are considered a Norwegian tax resident under the Norway-%(country)s tax treaty (habitual abode in Norway).') % {'country': country2},
+        'determining_factor': _('Habitual Abode')
         })
     elif habitual_abode == country2.lower():
         return JsonResponse({
             'status': 'complete',
             'outcome': 'other_country_resident',
-            'title': f'🏠 {country2} Skattepliktig (Traktat)',
-            'details': f'Du anses som {country2} skattepliktig under Norge-{country2} skatteavtalen (vanlig oppholdssted i {country2}).',
-            'determining_factor': 'Vanlig Oppholdssted'
+        'title': _('🏠 %(country)s Tax Resident (Treaty)') % {'country': country2},
+        'details': _('You are considered a %(country)s tax resident under the Norway-%(country)s tax treaty (habitual abode in %(country)s).') % {'country': country2},
+        'determining_factor': _('Habitual Abode')
         })
     
     # Need to proceed to nationality
@@ -566,15 +567,15 @@ def handle_treaty_assessment(data):
         return JsonResponse({
             'status': 'needs_info',
             'next_question': 'nationality',
-            'question_text': f'Hva er ditt statsborgerskap?',
+            'question_text': _('What is your nationality?'),
             'question_type': 'select',
             'field_name': 'nationality',
             'options': [
-                {'value': '', 'label': 'Velg...'},
-                {'value': 'norway', 'label': 'Norsk'},
+                {'value': '', 'label': _('Select...')},
+                {'value': 'norway', 'label': _('Norwegian')},
                 {'value': country2.lower(), 'label': f'{country2}'},
-                {'value': 'other', 'label': 'Annet statsborgerskap'},
-                {'value': 'dual', 'label': 'Dobbelt statsborgerskap (begge land)'}
+                {'value': 'other', 'label': _('Other nationality')},
+                {'value': 'dual', 'label': _('Dual nationality (both countries)')}
             ]
         })
     
@@ -583,24 +584,24 @@ def handle_treaty_assessment(data):
         return JsonResponse({
             'status': 'complete',
             'outcome': 'norway_resident',
-            'title': '🇳🇴 Norsk Skattepliktig (Traktat)',
-            'details': f'Du anses som norsk skattepliktig under Norge-{country2} skatteavtalen (norsk statsborgerskap).',
-            'determining_factor': 'Statsborgerskap'
+            'title': _('🇳🇴 Norwegian Tax Resident (Treaty)'),
+            'details': _('You are considered a Norwegian tax resident under the Norway-%(country)s tax treaty (Norwegian nationality).') % {'country': country2},
+            'determining_factor': _('Nationality')
         })
     elif nationality == country2.lower():
         return JsonResponse({
             'status': 'complete',
             'outcome': 'other_country_resident',
-            'title': f'🏠 {country2} Skattepliktig (Traktat)',
-            'details': f'Du anses som {country2} skattepliktig under Norge-{country2} skatteavtalen ({country2} statsborgerskap).',
-            'determining_factor': 'Statsborgerskap'
+            'title': _('🏠 %(country)s Tax Resident (Treaty)') % {'country': country2},
+            'details': _('You are considered a %(country)s tax resident under the Norway-%(country)s tax treaty (%(country)s nationality).') % {'country': country2},
+            'determining_factor': _('Nationality')
         })
     else:
         # Mutual agreement procedure
         return JsonResponse({
             'status': 'complete',
             'outcome': 'mutual_agreement',
-            'title': '⚖️ Gjensidig Avtalebehandling Kreves',
-            'details': f'Skatteavtalens regler kan ikke avgjøre din skatteplikt. Saken må løses gjennom gjensidig avtale mellom norske og {country2} skattemyndigheter.',
-            'determining_factor': 'Gjensidig Avtalebehandling'
+            'title': _('⚖️ Mutual Agreement Procedure Required'),
+            'details': _('The treaty rules cannot determine your tax residency. The case must be resolved through mutual agreement between Norwegian and %(country)s tax authorities.') % {'country': country2},
+            'determining_factor': _('Mutual Agreement Procedure')
         })

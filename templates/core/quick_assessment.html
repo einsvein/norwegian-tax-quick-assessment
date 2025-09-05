@@ -1,28 +1,29 @@
 {% extends 'core/base.html' %}
+{% load i18n %}
 
-{% block title %}Hurtig Norsk Skatteplikt Vurdering{% endblock %}
+{% block title %}{% trans "Quick Norwegian Tax Liability Assessment" %}{% endblock %}
 
 {% block content %}
 <div class="row justify-content-center">
     <div class="col-lg-8">
         <div class="card">
             <div class="card-header bg-primary text-white">
-                <h3 class="mb-0">🚀 Hurtig Norsk Skatteplikt Vurdering</h3>
-                <p class="mb-0">Få øyeblikkelige resultater uten å opprette konto</p>
+                <h3 class="mb-0">🚀 {% trans "Quick Norwegian Tax Liability Assessment" %}</h3>
+                <p class="mb-0">{% trans "Get instant results without creating an account" %}</p>
             </div>
             <div class="card-body">
                 
                 <!-- Initial Direction Question -->
                 <div id="initial-question">
-                    <h5>Hvilken type vurdering trenger du?</h5>
+                    <h5>{% trans "What type of assessment do you need?" %}</h5>
                     <div class="row mt-3">
                         <div class="col-md-6">
                             <div class="card border-success h-100">
                                 <div class="card-body text-center">
-                                    <h6>🛬 Flytter til Norge</h6>
-                                    <p class="small">Finn ut når du blir norsk skattepliktig</p>
+                                    <h6>🛬 {% trans "Moving to Norway" %}</h6>
+                                    <p class="small">{% trans "Find out when you become Norwegian tax resident" %}</p>
                                     <button class="btn btn-success" onclick="startAssessment('arriving')">
-                                        Start Innflytting Vurdering
+                                        {% trans "Start Immigration Assessment" %}
                                     </button>
                                 </div>
                             </div>
@@ -30,10 +31,10 @@
                         <div class="col-md-6">
                             <div class="card border-primary h-100">
                                 <div class="card-body text-center">
-                                    <h6>🛫 Flytter fra Norge</h6>
-                                    <p class="small">Finn ut når din norske skatteplikt opphører</p>
+                                    <h6>🛫 {% trans "Moving from Norway" %}</h6>
+                                    <p class="small">{% trans "Find out when your Norwegian tax liability ends" %}</p>
                                     <button class="btn btn-primary" onclick="startAssessment('leaving')">
-                                        Start Utflytting Vurdering
+                                        {% trans "Start Emigration Assessment" %}
                                     </button>
                                 </div>
                             </div>
@@ -49,13 +50,13 @@
                     
                     <div class="mt-4">
                         <button id="back-btn" class="btn btn-outline-secondary" onclick="goBack()" style="display: none;">
-                            ← Tilbake
+                            ← {% trans "Back" %}
                         </button>
                         <button id="next-btn" class="btn btn-primary" onclick="nextQuestion()" style="display: none;">
-                            Neste →
+                            {% trans "Next" %} →
                         </button>
                         <button id="restart-btn" class="btn btn-outline-info" onclick="restartAssessment()" style="display: none;">
-                            🔄 Start Ny Vurdering
+                            🔄 {% trans "Start New Assessment" %}
                         </button>
                     </div>
                 </div>
@@ -68,10 +69,10 @@
                     
                     <div class="mt-4">
                         <button class="btn btn-outline-info" onclick="restartAssessment()">
-                            🔄 Start Ny Vurdering
+                            🔄 {% trans "Start New Assessment" %}
                         </button>
-                        <button class="btn btn-success" onclick="alert('Kontoopprettelse kommer snart!')">
-                            📝 Opprett Konto for Detaljert Analyse
+                        <button class="btn btn-success" onclick="alert('Account creation coming soon!')">
+                            📝 {% trans "Create Account for Detailed Analysis" %}
                         </button>
                     </div>
                 </div>
@@ -82,6 +83,47 @@
 </div>
 
 <script>
+// Translation variables
+const translations = {
+    immigrationAssessment: "{% trans 'Immigration to Norway Assessment' %}",
+    emigrationAssessment: "{% trans 'Emigration from Norway Assessment' %}",
+    incomeYear: "{% trans 'Income Year' %}",
+    selectYear: "{% trans 'Select year...' %}",
+    countryMovingFrom: "{% trans 'Country you are moving from' %}",
+    countryMovingTo: "{% trans 'Country you are moving to' %}",
+    selectCountry: "{% trans 'Select country...' %}",
+    sweden: "{% trans 'Sweden' %}",
+    denmark: "{% trans 'Denmark' %}",
+    germany: "{% trans 'Germany' %}",
+    unitedKingdom: "{% trans 'United Kingdom' %}",
+    usa: "{% trans 'USA' %}",
+    other: "{% trans 'Other' %}",
+    continue: "{% trans 'Continue' %}",
+    fillAllFields: "{% trans 'Please fill out all required fields.' %}",
+    errorOccurred: "{% trans 'An error occurred. Please try again.' %}",
+    yes: "{% trans 'Yes' %}",
+    no: "{% trans 'No' %}",
+    enterDays: "{% trans 'Enter number of days (0-365)' %}",
+    startTreatyQuestions: "{% trans 'Start Treaty Questions' %}",
+    determiningFactorLabel: "{% trans 'Determining Factor:' %}",
+    recommendedNextStep: "{% trans 'Recommended Next Step:' %}",
+    doubleResidencyNote: "{% trans 'You have double tax residency. Complete a treaty assessment to determine your final tax residence.' %}",
+    startTreatyAssessment: "{% trans 'Start Treaty Assessment' %}",
+    treatyAssessmentAvailable: "{% trans 'Treaty Assessment Available:' %}",
+    andConjunction: "{% trans 'and' %}",
+    treatyPrompt: "{% trans 'Would you like to determine your final tax residence using treaty tie-breaker rules?' %}",
+    skipTreatyAssessment: "{% trans 'Skip Treaty Assessment' %}",
+    doubleTaxResidencyStatus: "{% trans 'Double Tax Residency Status' %}",
+    withoutTreatyUnclear: "{% trans 'You have double tax residency. Without a treaty assessment, your final tax residence remains unclear.' %}",
+    recommendation: "{% trans 'Recommendation:' %}",
+    recommendationAdvice: "{% trans 'Complete a treaty assessment or consult with tax professionals in both countries.' %}",
+    taxTreatyAssessment: "{% trans 'Tax Treaty Assessment' %}",
+    versus: "{% trans 'vs' %}",
+    oecdIntro: "{% trans 'We\'ll use OECD Model Tax Convention tie-breaker rules to determine your final tax residence.' %}",
+    clickToStartTreaty: `{% trans 'Click "Start Treaty Questions" to begin the tie-breaker analysis.' %}`,
+    doubleResidencyBetweenPrefix: "{% trans 'You have double tax residency between' %}"
+};
+
 let assessmentData = {};
 let currentDirection = null;
 let questionHistory = [];
@@ -106,51 +148,51 @@ function showBasicInfoForm() {
     
     if (currentDirection === 'arriving') {
         formHtml = `
-            <h5>🛬 Innflytting til Norge Vurdering</h5>
+            <h5>🛬 ${translations.immigrationAssessment}</h5>
             <div class="mb-3">
-                <label class="form-label">Inntektsår</label>
+                <label class="form-label">${translations.incomeYear}</label>
                 <select class="form-control" id="income_year" required>
-                    <option value="">Velg år...</option>
+                    <option value="">${translations.selectYear}</option>
                     <option value="2024">2024</option>
                     <option value="2025">2025</option>
                     <option value="2026">2026</option>
                 </select>
             </div>
             <div class="mb-3">
-                <label class="form-label">Land du flytter fra</label>
+                <label class="form-label">${translations.countryMovingFrom}</label>
                 <select class="form-control" id="departure_country" required>
-                    <option value="">Velg land...</option>
-                    <option value="Sweden">Sverige</option>
-                    <option value="Denmark">Danmark</option>
-                    <option value="Germany">Tyskland</option>
-                    <option value="United Kingdom">Storbritannia</option>
-                    <option value="United States">USA</option>
-                    <option value="Other">Annet</option>
+                    <option value="">${translations.selectCountry}</option>
+                    <option value="Sweden">${translations.sweden}</option>
+                    <option value="Denmark">${translations.denmark}</option>
+                    <option value="Germany">${translations.germany}</option>
+                    <option value="United Kingdom">${translations.unitedKingdom}</option>
+                    <option value="United States">${translations.usa}</option>
+                    <option value="Other">${translations.other}</option>
                 </select>
             </div>
         `;
     } else {
         formHtml = `
-            <h5>🛫 Utflytting fra Norge Vurdering</h5>
+            <h5>🛫 ${translations.emigrationAssessment}</h5>
             <div class="mb-3">
-                <label class="form-label">Inntektsår</label>
+                <label class="form-label">${translations.incomeYear}</label>
                 <select class="form-control" id="income_year" required>
-                    <option value="">Velg år...</option>
+                    <option value="">${translations.selectYear}</option>
                     <option value="2024">2024</option>
                     <option value="2025">2025</option>
                     <option value="2026">2026</option>
                 </select>
             </div>
             <div class="mb-3">
-                <label class="form-label">Land du flytter til</label>
+                <label class="form-label">${translations.countryMovingTo}</label>
                 <select class="form-control" id="destination_country" required>
-                    <option value="">Velg land...</option>
-                    <option value="Sweden">Sverige</option>
-                    <option value="Denmark">Danmark</option>
-                    <option value="Germany">Tyskland</option>
-                    <option value="United Kingdom">Storbritannia</option>
-                    <option value="United States">USA</option>
-                    <option value="Other">Annet</option>
+                    <option value="">${translations.selectCountry}</option>
+                    <option value="Sweden">${translations.sweden}</option>
+                    <option value="Denmark">${translations.denmark}</option>
+                    <option value="Germany">${translations.germany}</option>
+                    <option value="United Kingdom">${translations.unitedKingdom}</option>
+                    <option value="United States">${translations.usa}</option>
+                    <option value="Other">${translations.other}</option>
                 </select>
             </div>
         `;
@@ -158,7 +200,7 @@ function showBasicInfoForm() {
     
     document.getElementById('form-content').innerHTML = formHtml;
     document.getElementById('next-btn').style.display = 'inline-block';
-    document.getElementById('next-btn').textContent = 'Fortsett →';
+    document.getElementById('next-btn').textContent = translations.continue + ' →';
 }
 
 function nextQuestion() {
@@ -186,7 +228,7 @@ function nextQuestion() {
     });
     
     if (hasEmptyRequired) {
-        alert('Vennligst fyll ut alle obligatoriske felt.');
+        alert(translations.fillAllFields);
         return;
     }
     
@@ -228,7 +270,7 @@ function submitAssessment() {
     })
     .catch(error => {
         console.error('Error:', error);
-        alert('En feil oppstod. Vennligst prøv igjen.');
+        alert(translations.errorOccurred);
     });
 }
 
@@ -240,11 +282,11 @@ function showDynamicQuestion(data) {
             <div class="mb-3">
                 <div class="form-check">
                     <input class="form-check-input" type="radio" name="${data.field_name}" id="${data.field_name}_yes" value="true" required>
-                    <label class="form-check-label" for="${data.field_name}_yes">Yes</label>
+                    <label class="form-check-label" for="${data.field_name}_yes">${translations.yes}</label>
                 </div>
                 <div class="form-check">
                     <input class="form-check-input" type="radio" name="${data.field_name}" id="${data.field_name}_no" value="false" required>
-                    <label class="form-check-label" for="${data.field_name}_no">No</label>
+                    <label class="form-check-label" for="${data.field_name}_no">${translations.no}</label>
                 </div>
             </div>
         `;
@@ -252,7 +294,7 @@ function showDynamicQuestion(data) {
         formHtml += `
             <div class="mb-3">
                 <input type="number" class="form-control" id="${data.field_name}" min="0" max="365" required>
-                <small class="form-text text-muted">Enter number of days (0-365)</small>
+                <small class="form-text text-muted">${translations.enterDays}</small>
             </div>
         `;
     } else if (data.question_type === 'select' && data.options) {
@@ -277,17 +319,17 @@ function showResults(data) {
         <div class="alert ${alertClass}">
             <h5>${data.title}</h5>
             <p>${data.details}</p>
-            ${data.determining_factor ? `<p><strong>Determining Factor:</strong> ${data.determining_factor}</p>` : ''}
+            ${data.determining_factor ? `<p><strong>${translations.determiningFactorLabel}</strong> ${data.determining_factor}</p>` : ''}
         </div>
     `;
     
     if (data.recommendation === 'treaty_assessment') {
         resultsHtml += `
             <div class="mt-3">
-                <h6>⚖️ Recommended Next Step:</h6>
-                <p>You have double tax residency. Complete a treaty assessment to determine your final tax residence.</p>
+                <h6>⚖️ ${translations.recommendedNextStep}</h6>
+                <p>${translations.doubleResidencyNote}</p>
                 <button class="btn btn-warning" onclick="startTreatyAssessment(['${data.treaty_countries[0]}', '${data.treaty_countries[1]}'])">
-                    🤝 Start Treaty Assessment
+                    🤝 ${translations.startTreatyAssessment}
                 </button>
             </div>
         `;
@@ -305,13 +347,13 @@ function showTreatyOption(data) {
             <p>${data.details}</p>
         </div>
         <div class="mt-3">
-            <h6>⚖️ Treaty Assessment Available:</h6>
-            <p>You have double tax residency between ${data.treaty_countries.join(' and ')}. Would you like to determine your final tax residence using treaty tie-breaker rules?</p>
+            <h6>⚖️ ${translations.treatyAssessmentAvailable}</h6>
+            <p>${translations.doubleResidencyBetweenPrefix} ${data.treaty_countries[0]} ${translations.andConjunction} ${data.treaty_countries[1]}. ${translations.treatyPrompt}</p>
             <button class="btn btn-warning" onclick="startTreatyAssessment(['${data.treaty_countries[0]}', '${data.treaty_countries[1]}'])">
-                🤝 Start Treaty Assessment
+                🤝 ${translations.startTreatyAssessment}
             </button>
             <button class="btn btn-outline-secondary ms-2" onclick="showCurrentResults()">
-                Skip Treaty Assessment
+                ${translations.skipTreatyAssessment}
             </button>
         </div>
     `;
@@ -326,9 +368,9 @@ function showCurrentResults() {
     // Show final results without treaty assessment
     let resultsHtml = `
         <div class="alert alert-warning">
-            <h5>⚖️ Double Tax Residency Status</h5>
-            <p>You have double tax residency. Without a treaty assessment, your final tax residence remains unclear.</p>
-            <p><strong>Recommendation:</strong> Complete a treaty assessment or consult with tax professionals in both countries.</p>
+            <h5>⚖️ ${translations.doubleTaxResidencyStatus}</h5>
+            <p>${translations.withoutTreatyUnclear}</p>
+            <p><strong>${translations.recommendation}</strong> ${translations.recommendationAdvice}</p>
         </div>
     `;
     
@@ -345,14 +387,14 @@ function startTreatyAssessment(countries) {
     questionHistory = []; // Reset history for treaty assessment
     
     let formHtml = `
-        <h5>🤝 Tax Treaty Assessment: ${countries[0]} vs ${countries[1]}</h5>
-        <p class="text-muted">We'll use OECD Model Tax Convention tie-breaker rules to determine your final tax residence.</p>
-        <p class="small text-info">Click "Start Treaty Questions" to begin the tie-breaker analysis.</p>
+        <h5>🤝 ${translations.taxTreatyAssessment}: ${countries[0]} ${translations.versus} ${countries[1]}</h5>
+        <p class="text-muted">${translations.oecdIntro}</p>
+        <p class="small text-info">${translations.clickToStartTreaty}</p>
     `;
     
     document.getElementById('form-content').innerHTML = formHtml;
     document.getElementById('next-btn').style.display = 'inline-block';
-    document.getElementById('next-btn').textContent = 'Start Traktat Spørsmål →';
+    document.getElementById('next-btn').textContent = translations.startTreatyQuestions + ' →';
     document.getElementById('restart-btn').style.display = 'none';
     
     // FIX: Override the next button to start treaty assessment directly
