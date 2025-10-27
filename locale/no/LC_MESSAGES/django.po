@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Norwegian Tax Quick Assessment\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-05 12:29+0200\n"
+"POT-Creation-Date: 2025-09-08 13:57+0200\n"
 "PO-Revision-Date: 2025-09-04 11:50+0200\n"
 "Last-Translator: \n"
 "Language-Team: Norwegian\n"
@@ -16,411 +16,479 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: core/views.py:26
+#: core/views.py:44
 msgid "Invalid direction"
 msgstr "Ugyldig retning"
 
-#: core/views.py:29
+#: core/views.py:47
 msgid "Invalid JSON"
 msgstr "Ugyldig JSON"
 
-#: core/views.py:49
-msgid "Please provide income year and departure country"
-msgstr "Vennligst oppgi inntektsår og avreiseland"
-
-#: core/views.py:60
-msgid "Invalid arrival date format"
-msgstr "Ugyldig ankomstdato-format"
-
 #: core/views.py:67
-msgid "Invalid departure date format"
-msgstr "Ugyldig avreisedato-format"
+msgid "Please provide income year and departure country"
+msgstr "Vennligst oppgi inntektsår og land du reiser fra"
 
 #: core/views.py:78
+msgid "Invalid arrival date format"
+msgstr "Ugyldig format for ankomstdato"
+
+#: core/views.py:85
+msgid "Invalid departure date format"
+msgstr "Ugyldig format for avreisedato"
+
+#: core/views.py:99
 msgid ""
 "How many days will you stay in Norway in the 12-month period from arrival?"
 msgstr ""
-"Hvor mange dager vil du oppholde deg i Norge i 12-månedersperioden fra "
-"ankomst?"
+"Hvor mange dager vil du oppholde deg i Norge i 12-månedersperioden regnet "
+"fra din ankomst?"
 
-#: core/views.py:91 core/views.py:132
+# problematisk
+#: core/views.py:112 core/views.py:153
 #, python-format
 msgid "Will you remain a tax resident in %(country)s while in Norway?"
-msgstr "Vil du forbli skattepliktig i %(country)s mens du er i Norge?"
+msgstr ""
+"Vil du også være skattepliktig som bosatt i %(country)s mens du er i Norge? "
+"(Hvis du er i tvil, må du undersøke dette med skattemyndighetene i "
+"%(country)s)."
 
-#: core/views.py:101 core/views.py:141
+#: core/views.py:122 core/views.py:162
 msgid "⚖️ Double Tax Liability Detected"
-msgstr "⚖️ Dobbel Skatteplikt Oppdaget"
+msgstr "⚖️ Du anses skattemessig bosatt i begge land"
 
-#: core/views.py:102
+# tidspersp
+#: core/views.py:123
 #, python-format
 msgid ""
 "You will be Norwegian tax resident (183+ days) AND remain tax resident in "
 "%(country)s."
 msgstr ""
-"Du vil være norsk skattepliktig (183+ dager) OG forbli skattepliktig i "
-"%(country)s."
+"Du vil bli skattepliktig som bosatt i Norge OG forbli skattepliktig som "
+"bosatt i %(country)s."
 
-#: core/views.py:111 core/views.py:150
+#: core/views.py:132 core/views.py:171
 msgid "🇳🇴 Norwegian Tax Liability Only"
-msgstr "🇳🇴 Kun norsk skatteplikt"
+msgstr "🇳🇴 Du vil bli skattepliktig som bosatt (globalskattepliktig) i Norge"
 
-#: core/views.py:112
+#: core/views.py:133
 #, python-format
 msgid ""
 "You will become Norwegian tax resident (%(days)s days ≥ 183) and will not "
 "remain tax resident in %(country)s."
 msgstr ""
-"Du vil bli norsk skattepliktig (%(days)s dager ≥ 183) og vil ikke forbli "
-"skattepliktig i %(country)s."
+"Du vil bli skattepliktig som bosatt i Norge (%(days)s dager ≥ 183) og vil "
+"ikke være skattepliktig som bosatt i %(country)s."
 
-#: core/views.py:120
+#: core/views.py:141
 msgid ""
 "How many days will you stay in Norway in the 36-month period from arrival?"
 msgstr ""
-"Hvor mange dager vil du oppholde deg i Norge i 36-månedersperioden fra "
-"ankomst?"
-
-#: core/views.py:142
+"Hvor mange dager vil du oppholde deg i Norge i 36-månedersperioden regnet "
+"fra din ankomst?"
+# her
+#: core/views.py:163
 #, python-format
 msgid ""
 "You will be Norwegian tax resident (270+ days in 36 months) AND remain tax "
 "resident in %(country)s."
-msgstr "Du vil være norsk skattepliktig (270+ dager i 36 måneder) OG forbli skattepliktig i %(country)s."
+msgstr ""
+"Du vil bli skattepliktig som bosatt i Norge (270+ dager i 36 måneder) og "
+"vil ikke være skattepliktig som bosatt i %(country)s."
 
-#: core/views.py:151
+#: core/views.py:172 8
 #, python-format
 msgid ""
 "You will become Norwegian tax resident (%(days)s days ≥ 270 in 36 months) "
 "and will not remain tax resident in %(country)s."
-msgstr "Du vil bli norsk skattepliktig (%(days)s dager ≥ 270 i 36 måneder) og vil ikke forbli skattepliktig i %(country)s."
+msgstr ""
+"Du vil bli skattepliktig som bosatt i Norge (%(days)s dager ≥ 270 i 36 "
+"måneder) og vil ikke være skattepliktig som bosatt i %(country)s."
 
-#: core/views.py:158
-msgid " Limited Tax Liability Only"
-msgstr "� Kun begrenset skatteplikt"
+#: core/views.py:179
+#, fuzzy
+#| msgid " Limited Tax Liability Only"
+msgid "🏠 Limited Tax Liability Only"
+msgstr "� Din skatteplikt til Norge er begrenset "
 
-#: core/views.py:159
+#: core/views.py:180
 #, python-format
 msgid ""
 "You will not become Norwegian tax resident (%(days12)s days < 183, "
 "%(days36)s days < 270)."
-msgstr "Du vil ikke bli norsk skattepliktig (%(days12)s dager < 183, %(days36)s dager < 270)."
+msgstr ""
+"Du vil ikke bli skattepliktig som bosatt Norge (%(days12)s dager < 183, "
+"%(days36)s dager < 270).\n"
+"Les om begrenset skatteplikt her: https://www.skatteetaten.no/person/skatt/"
+"hjelp-til-riktig-skatt/utland/begrenset-skatteplikt-inn/"
 
-#: core/views.py:175
+#: core/views.py:196
 msgid "Please provide income year and destination country"
-msgstr "Vennligst oppgi inntektsår og destinasjonsland"
+msgstr "Vennligst oppgi inntektsår og hvilket land du skal reise til"
 
-#: core/views.py:185
+#: core/views.py:206
 msgid "Is your move abroad permanent?"
-msgstr "Er flyttingen din til utlandet permanent?"
+msgstr "Har du tatt fast opphold i utlandet (lenke)?"
 
-#: core/views.py:201 core/views.py:260 core/views.py:300 core/views.py:340
-#: core/views.py:378 core/views.py:418
+#: core/views.py:222 core/views.py:281 core/views.py:321 core/views.py:361
+#: core/views.py:399 core/views.py:439
 #, python-format
 msgid "Will you become tax resident in %(country)s?"
-msgstr "Vil du bli skattepliktig i %(country)s?"
+msgstr "Vil du bli skattepliktig som bosatt i %(country)s?"
 
-#: core/views.py:214
+#: core/views.py:235
 msgid "⚖️ Double Tax Liability (Temporary Move)"
-msgstr "⚖️ Dobbel skatteplikt (midlertidig flytting)"
+msgstr "⚖️ Du anses skattemessig bosatt i begge land"
 
-#: core/views.py:215
+#: core/views.py:236
 #, python-format
 msgid ""
 "Norwegian tax residency continues (temporary move) AND you become tax "
 "resident in %(country)s."
-msgstr "Norsk skatteplikt fortsetter (midlertidig flytting) OG du blir skattepliktig i %(country)s."
+msgstr ""
+"Du anses skattemessig bosatt både i Norge  og "
+"i %(country)s."
 
-#: core/views.py:223 core/views.py:278 core/views.py:318 core/views.py:358
-#: core/views.py:396 core/views.py:436
+#: core/views.py:244 core/views.py:299 core/views.py:339 core/views.py:379
+#: core/views.py:417 core/views.py:457
 msgid "🇳🇴 Norwegian Tax Residency Continues"
-msgstr "🇳🇴 Norsk skatteplikt fortsetter"
+msgstr "🇳🇴 Du anses skattemessig bosatt i Norge"
 
-#: core/views.py:224
+#: core/views.py:245
 #, python-format
 msgid ""
 "Your Norwegian tax residency continues (temporary move) and you will not "
 "become tax resident in %(country)s."
-msgstr "Din norske skatteplikt fortsetter (midlertidig flytting) og du blir ikke skattepliktig i %(country)s."
+msgstr ""
+" Du anses skattemessig bosatt i Norge (midlertidig flytting) og du blir ikke "
+"skattepliktig som bosatt i %(country)s."
 
-#: core/views.py:233
+#: core/views.py:254
 msgid "Have you been Norwegian tax resident for more than 10 years?"
-msgstr "Har du vært norsk skattepliktig i mer enn 10 år?"
+msgstr "Har du vært skattepliktig som bosatt i Norge i mer enn 10 år?"
 
-#: core/views.py:243
+#: core/views.py:264
 #, python-format
 msgid "How many days will you stay in Norway in %(year)s?"
 msgstr "Hvor mange dager vil du oppholde deg i Norge i %(year)s?"
 
-#: core/views.py:269 core/views.py:309 core/views.py:349 core/views.py:387
-#: core/views.py:427
+# kom her
+#: core/views.py:290 core/views.py:330 core/views.py:370 core/views.py:408
+#: core/views.py:448
 msgid "⚖️ Double Tax Liability"
-msgstr "⚖️ Dobbel skatteplikt"
+msgstr "⚖️ Du anses skattemessig bosatt i begge land "
 
-#: core/views.py:270
+#: core/views.py:291
 #, python-format
 msgid ""
 "Norwegian tax residency continues (>61 days, >10 years) AND you become tax "
 "resident in %(country)s."
-msgstr "Norsk skatteplikt fortsetter (>61 dager, >10 år) OG du blir skattepliktig i %(country)s."
+msgstr ""
+"Du anses skattemessig bosatt både i Norge og i "
+"%(country)s."
 
-#: core/views.py:279
+#: core/views.py:300
 #, python-format
 msgid ""
 "Norwegian tax residency continues (>61 days, >10 years) and you will not "
 "become tax resident in %(country)s."
-msgstr "Norsk skatteplikt fortsetter (>61 dager, >10 år) og du blir ikke skattepliktig i %(country)s."
+msgstr ""
+"Du anses skattemessig bosatt i Norge, men ikke"
+" i %(country)s."
 
-#: core/views.py:288 core/views.py:406
+#: core/views.py:309 core/views.py:427
 msgid "Will you have access to a home in Norway?"
-msgstr "Vil du ha tilgang til bolig i Norge?"
+msgstr "Vil du ha tilgang til bolig i Norge etter at du har flyttet fra Norge?"
 
-#: core/views.py:310
+#: core/views.py:331
 #, python-format
 msgid ""
 "Norwegian tax residency continues (home access, >10 years) AND you become "
 "tax resident in %(country)s."
-msgstr "Norsk skatteplikt fortsetter (tilgang til bolig, >10 år) OG du blir skattepliktig i %(country)s."
+msgstr ""
+"Du anses skattemessig bosatt og du blir "
+"skattepliktig som bosatt i %(country)s."
 
-#: core/views.py:319
+#: core/views.py:340
 #, python-format
 msgid ""
 "Norwegian tax residency continues (home access, >10 years) and you will not "
 "become tax resident in %(country)s."
-msgstr "Norsk skatteplikt fortsetter (tilgang til bolig, >10 år) og du blir ikke skattepliktig i %(country)s."
+msgstr ""
+"Du anses skattemessig bosatt og du blir ikke "
+"skattepliktig som bosatt i %(country)s."
 
-#: core/views.py:328
+#: core/views.py:349
 msgid ""
 "Will you stay more than 61 days or have access to a home in Norway during "
 "the 3 years after moving?"
-msgstr "Vil du oppholde deg mer enn 61 dager eller ha tilgang til bolig i Norge i løpet av de 3 årene etter flytting?"
+msgstr ""
+"Har du oppholdt deg mer enn 61 dager eller hatt tilgang til bolig i Norge i løpet av en "
+"treårsperiode etter utflytting?"
 
-#: core/views.py:350
+#: core/views.py:371
 #, python-format
 msgid ""
 "Norwegian tax residency continues (3-year connection, >10 years) AND you "
 "become tax resident in %(country)s."
-msgstr "Norsk skatteplikt fortsetter (3-års tilknytning, >10 år) OG du blir skattepliktig i %(country)s."
+msgstr ""
+"Du anses skattemessig bosatt  og du blir "
+"skattepliktig som bosatt i %(country)s."
 
-#: core/views.py:359
+#: core/views.py:380
 #, python-format
 msgid ""
 "Norwegian tax residency continues (3-year connection, >10 years) and you "
 "will not become tax resident in %(country)s."
-msgstr "Norsk skatteplikt fortsetter (3-års tilknytning, >10 år) og du blir ikke skattepliktig i %(country)s."
+msgstr ""
+"Du anses skattemessig bosatt og du blir ikke "
+"skattepliktig som bosatt i %(country)s."
 
-#: core/views.py:366 core/views.py:444
+#: core/views.py:387 core/views.py:465
 msgid "✅ Norwegian Tax Residency Terminates"
-msgstr "✅ Norsk skatteplikt opphører"
+msgstr "✅ Din skatteplikt som bosatt I Norge kan opphøre"
 
-#: core/views.py:367
+#: core/views.py:388
 msgid ""
 "Your Norwegian tax residency terminates (≤61 days, no access to home, no 3-"
 "year connection, >10 years resident)."
-msgstr "Din norske skatteplikt opphører (≤61 dager, ingen tilgang til bolig, ingen 3-års tilknytning, >10 år bosatt)."
+msgstr ""
+"Din skatteplikt som bosatt I Norge kan opphøre for det inntektsåret vilkårene er oppfylt  (≤61 dager, ingen tilgang til bolig, ingen 3-"
+"års tilknytning, >10 år bosatt)."
 
-#: core/views.py:388
+#: core/views.py:409
 #, python-format
 msgid ""
 "Norwegian tax residency continues (>61 days, ≤10 years) AND you become tax "
 "resident in %(country)s."
-msgstr "Norsk skatteplikt fortsetter (>61 dager, ≤10 år) OG du blir skattepliktig i %(country)s."
+msgstr ""
+"Du anses skattemessig bosatt og du blir skattepliktig i "
+"%(country)s."
 
-#: core/views.py:397
+#: core/views.py:418
 #, python-format
 msgid ""
-"Norwegian tax residency continues (>61 days, ≤10 years) and you will not "
+"Norwegian tax residency continues and you will not "
 "become tax resident in %(country)s."
-msgstr "Norsk skatteplikt fortsetter (>61 dager, ≤10 år) og du blir ikke skattepliktig i %(country)s."
+msgstr ""
+"Du anses skattemessig bosatt og du blir ikke "
+"skattepliktig i %(country)s."
 
-#: core/views.py:428
+#: core/views.py:449
 #, python-format
 msgid ""
 "Norwegian tax residency continues (home access, ≤10 years) AND you become "
 "tax resident in %(country)s."
-msgstr "Norsk skatteplikt fortsetter (tilgang til bolig, ≤10 år) OG du blir skattepliktig i %(country)s."
+msgstr ""
+"Du anses skattemessig bosatt  og du blir "
+"skattepliktig som bosatt i %(country)s."
 
-#: core/views.py:437
+#: core/views.py:458
 #, python-format
 msgid ""
 "Norwegian tax residency continues (home access, ≤10 years) and you will not "
 "become tax resident in %(country)s."
-msgstr "Norsk skatteplikt fortsetter (tilgang til bolig, ≤10 år) og du blir ikke skattepliktig i %(country)s."
+msgstr ""
+"Du anses skattemessig bosatt og du blir ikke "
+"skattepliktig som bosatt i %(country)s."
 
-#: core/views.py:445
+#: core/views.py:466
 msgid ""
 "Your Norwegian tax residency terminates (≤61 days, no access to home, ≤10 "
 "years resident)."
-msgstr "Din norske skatteplikt opphører (≤61 dager, ingen tilgang til bolig, ≤10 år bosatt)."
+msgstr ""
+"Din skatteplikt som bosatt i Norge kan opphøre for det inntektsåret vilkårene er oppfylt (≤61 dager, ingen tilgang til bolig, ≤10 år "
+"bosatt)."
 
-#: core/views.py:456
+#: core/views.py:479
+# så langt 
 msgid "Partner country required for treaty assessment"
-msgstr "Partnerland kreves for vurdering etter skatteavtale"
+msgstr "Avtaleland kreves for vurdering etter skatteavtale"
 
-#: core/views.py:464
+#: core/views.py:487
 msgid "In which country do you have a permanent home available?"
-msgstr "I hvilket land har du et fast hjem tilgjengelig?"
+msgstr "I hvilke(t) land har du bolig tilgjengelig?"
 
-#: core/views.py:468 core/views.py:504 core/views.py:539 core/views.py:574
+#: core/views.py:491 core/views.py:527 core/views.py:562 core/views.py:597
 msgid "Select..."
 msgstr "Velg..."
 
-#: core/views.py:469
+#: core/views.py:492
 msgid "Norway only"
-msgstr "Kun Norge"
+msgstr "Kun i Norge"
 
-#: core/views.py:470
+#: core/views.py:493
 #, python-format
 msgid "Only %(country)s"
-msgstr "Kun %(country)s"
+msgstr "Kun i %(country)s"
 
-#: core/views.py:471
+#: core/views.py:494
 msgid "Both countries"
-msgstr "Begge land"
+msgstr "I begge land"
 
-#: core/views.py:472
+#: core/views.py:495
 msgid "Neither country"
 msgstr "Ingen av landene"
 
-#: core/views.py:481 core/views.py:516 core/views.py:551 core/views.py:587
+#: core/views.py:504 core/views.py:539 core/views.py:574 core/views.py:610
 msgid "🇳🇴 Norwegian Tax Resident (Treaty)"
-msgstr "🇳🇴 Norsk skattepliktig (traktat)"
+msgstr "🇳🇴 Du er bosatt i Norge etter skatteavtalen"
 
-#: core/views.py:482
+#: core/views.py:505
 #, python-format
 msgid ""
 "You are considered a Norwegian tax resident under the Norway-%(country)s tax "
 "treaty (permanent home only in Norway)."
-msgstr "Du anses som norsk skattepliktig under Norge–%(country)s skatteavtalen (fast hjem kun i Norge)."
+msgstr ""
+"Du er bosatt i Norge etter skatteavtalen mellom Norge og %(country)s ."
 
-#: core/views.py:483 core/views.py:491
+# sjekk
+#: core/views.py:506 core/views.py:514
 msgid "Permanent Home"
-msgstr "Fast hjem"
+msgstr "Fast bolig"
 
-#: core/views.py:489 core/views.py:524 core/views.py:559 core/views.py:595
+#: core/views.py:512 core/views.py:547 core/views.py:582 core/views.py:618
 #, python-format
 msgid "🏠 %(country)s Tax Resident (Treaty)"
-msgstr "🏠 %(country)s skattepliktig (traktat)"
+msgstr "🏠 Du er bosatt i %(country)s etter skatteavtalen"
 
-#: core/views.py:490
+#: core/views.py:513
 #, python-format
 msgid ""
 "You are considered a %(country)s tax resident under the Norway-%(country)s "
 "tax treaty (permanent home only in %(country)s)."
-msgstr "Du anses som %(country)s skattepliktig under Norge–%(country)s skatteavtalen (fast hjem kun i %(country)s)."
+msgstr ""
+" Du er bosatt i %(country)s etter skatteavtalen mellom Norge og%(country)s"
+"(fast bolig kun i %(country)s)."
 
-#: core/views.py:500
+#: core/views.py:523
 msgid ""
 "In which country is your center of vital interests (closest personal and "
 "economic relations)?"
-msgstr "I hvilket land er ditt livssentrum (nærmeste personlige og økonomiske relasjoner)?"
+msgstr ""
+"I hvilket land har du sentrum for dine livsinteresser (dine nærmeste personlige og økonomiske "
+"tilknytninger)?"
 
-#: core/views.py:505 core/views.py:540
+#: core/views.py:528 core/views.py:563
 msgid "Norway"
 msgstr "Norge"
 
-#: core/views.py:507 core/views.py:542
+#: core/views.py:530 core/views.py:565
 msgid "Cannot be determined"
-msgstr "Kan ikke fastslås"
+msgstr "Begge land"
 
-#: core/views.py:517
+#: core/views.py:540
 #, python-format
 msgid ""
 "You are considered a Norwegian tax resident under the Norway-%(country)s tax "
 "treaty (center of vital interests in Norway)."
-msgstr "Du anses som norsk skattepliktig under Norge–%(country)s skatteavtalen (livssentrum i Norge)."
+msgstr ""
+"Du er bosatt i Norge etter skatteavtalen mellom Norge og %(country)s"
+""
 
-#: core/views.py:518 core/views.py:526
+#: core/views.py:541 core/views.py:549
 msgid "Center of Vital Interests"
-msgstr "Livssentrum"
+msgstr "Sentrum for livsinteresser"
 
-#: core/views.py:525
+#: core/views.py:548
 #, python-format
 msgid ""
 "You are considered a %(country)s tax resident under the Norway-%(country)s "
 "tax treaty (center of vital interests in %(country)s)."
-msgstr "Du anses som %(country)s skattepliktig under Norge–%(country)s skatteavtalen (livssentrum i %(country)s)."
+msgstr ""
+"Du er bosatt i %(country)s etter skatteavtalen mellom Norge og %(country)s "
+""
 
-#: core/views.py:535
+#: core/views.py:558
 msgid "In which country is your habitual abode (where you usually live)?"
-msgstr "I hvilket land har du vanlig oppholdssted (der du vanligvis bor)?"
+msgstr "I hvilket land oppholder du deg til vanlig (der du vanligvis bor)?"
 
-#: core/views.py:552
+#: core/views.py:575
 #, python-format
 msgid ""
 "You are considered a Norwegian tax resident under the Norway-%(country)s tax "
 "treaty (habitual abode in Norway)."
-msgstr "Du anses som norsk skattepliktig under Norge–%(country)s skatteavtalen (vanlig oppholdssted i Norge)."
+msgstr ""
+"Du er skattepliktig som bosatt i Norge etter skatteavtalen mellom Norge og %(country)s "
+""
 
-#: core/views.py:553 core/views.py:561
+#: core/views.py:576 core/views.py:584
 msgid "Habitual Abode"
-msgstr "Vanlig oppholdssted"
+msgstr "Vanlig opphold"
 
-#: core/views.py:560
+#: core/views.py:583
 #, python-format
 msgid ""
 "You are considered a %(country)s tax resident under the Norway-%(country)s "
 "tax treaty (habitual abode in %(country)s)."
-msgstr "Du anses som %(country)s skattepliktig under Norge–%(country)s skatteavtalen (vanlig oppholdssted i %(country)s)."
+msgstr ""
+"Du anses som bosatt i %(country)s etter skatteavtalen mellom Norge og %(country)s "
+""
 
-#: core/views.py:570
+#: core/views.py:593
 msgid "What is your nationality?"
 msgstr "Hva er ditt statsborgerskap?"
 
-#: core/views.py:575
+#: core/views.py:598
 msgid "Norwegian"
 msgstr "Norsk"
-
-#: core/views.py:577
+# legge inn variabel for land her
+#: core/views.py:600
 msgid "Other nationality"
 msgstr "Annet statsborgerskap"
 
-#: core/views.py:578
+#: core/views.py:601
 msgid "Dual nationality (both countries)"
 msgstr "Dobbelt statsborgerskap (begge land)"
 
-#: core/views.py:588
+#: core/views.py:611
 #, python-format
 msgid ""
 "You are considered a Norwegian tax resident under the Norway-%(country)s tax "
 "treaty (Norwegian nationality)."
-msgstr "Du anses som norsk skattepliktig under Norge–%(country)s skatteavtalen (norsk statsborgerskap)."
+msgstr ""
+"Du anses som skattemessig bosatt i Norge etter skatteavtalen mellom Norge og %(country)s "
+""
 
-#: core/views.py:589 core/views.py:597
+#: core/views.py:612 core/views.py:620
 msgid "Nationality"
 msgstr "Statsborgerskap"
 
-#: core/views.py:596
+#: core/views.py:619
 #, python-format
 msgid ""
 "You are considered a %(country)s tax resident under the Norway-%(country)s "
 "tax treaty (%(country)s nationality)."
-msgstr "Du anses som %(country)s skattepliktig under Norge–%(country)s skatteavtalen (%(country)s statsborgerskap)."
+msgstr ""
+"Du anses som skattemessig bosatt i %(country)s etter skatteavtalen mellom Norge og %(country)s "
+""
 
-#: core/views.py:604
+#: core/views.py:627
 msgid "⚖️ Mutual Agreement Procedure Required"
-msgstr "⚖️ Gjensidig avtalebehandling kreves"
+msgstr "⚖️ Gjensidig avtaleprosedyre kreves (MAP-sak)"
 
-#: core/views.py:605
+#: core/views.py:628
 #, python-format
 msgid ""
 "The treaty rules cannot determine your tax residency. The case must be "
 "resolved through mutual agreement between Norwegian and %(country)s tax "
 "authorities."
-msgstr "Skatteavtalens regler kan ikke avgjøre din skattemessige bostedsstatus. Saken må løses gjennom gjensidig avtale mellom norske og %(country)s skattemyndigheter."
+msgstr ""
+"Skatteavtalens regler kan ikke avgjøre din skattemessige bostedsstatus. "
+"Saken må løses gjennom gjensidig avtale mellom Norge og %(country)s "
+"skattemyndigheter."
 
-#: core/views.py:606
+#: core/views.py:629
 msgid "Mutual Agreement Procedure"
-msgstr "Gjensidig avtalebehandling"
+msgstr "Gjensidig avtaleprosedyre"
 
 #: templates/core/base.html:8 templates/core/quick_assessment.html:4
 #: templates/core/quick_assessment.html:11
 msgid "Quick Norwegian Tax Liability Assessment"
-msgstr "Hurtig vurdering av norsk skatteplikt"
+msgstr "Hjelp til vurdering av norsk skatteplikt"
 
 #: templates/core/base.html:14
 msgid "Norwegian Tax Liability"
-msgstr "Norsk Skatteplikt"
+msgstr "Norsk skatteplikt"
 
 #: templates/core/index.html:8
 msgid "Norwegian Tax Liability Assessment"
@@ -428,43 +496,44 @@ msgstr "Vurdering av norsk skatteplikt"
 
 #: templates/core/index.html:10
 msgid "Quick assessment tool to determine Norwegian tax liability"
-msgstr "Hurtig vurderingsverktøy for å bestemme norsk skatteplikt"
+msgstr "Verktøy for å vurdere skatteplikt"
 
 #: templates/core/index.html:13
 msgid "Start Quick Assessment"
-msgstr "Start Hurtig Vurdering"
+msgstr "Start vurdering"
 
+# se på å fjerne denne
 #: templates/core/quick_assessment.html:12
 msgid "Get instant results without creating an account"
-msgstr "Få umiddelbare resultater uten å opprette konto"
+msgstr "Få umiddelbare resultater "
 
 #: templates/core/quick_assessment.html:18
 msgid "What type of assessment do you need?"
-msgstr "Hvilken type vurdering trenger du?"
+msgstr "Hva er din situasjon?"
 
 #: templates/core/quick_assessment.html:23
 msgid "Moving to Norway"
-msgstr "Flytter til Norge"
+msgstr "Jeg flytter til Norge"
 
 #: templates/core/quick_assessment.html:24
 msgid "Find out when you become Norwegian tax resident"
-msgstr "Finn ut når du blir norsk skattepliktig"
+msgstr "Få en uforpliktende vurdering av din skatteplikt"
 
 #: templates/core/quick_assessment.html:26
 msgid "Start Immigration Assessment"
-msgstr "Start innvandringsvurdering"
+msgstr "Start vurdering av immigrasjon"
 
 #: templates/core/quick_assessment.html:34
 msgid "Moving from Norway"
-msgstr "Flytter fra Norge"
+msgstr "Jeg flytter fra Norge"
 
 #: templates/core/quick_assessment.html:35
 msgid "Find out when your Norwegian tax liability ends"
-msgstr "Finn ut når din norske skatteplikt opphører"
+msgstr "Finn ut mer om din skatteplikt når du flytter fra Norge"
 
 #: templates/core/quick_assessment.html:37
 msgid "Start Emigration Assessment"
-msgstr "Start utvandringsvurdering"
+msgstr "Start  vurdering av emigrasjon"
 
 #: templates/core/quick_assessment.html:53
 msgid "Back"
@@ -479,17 +548,18 @@ msgstr "Neste"
 msgid "Start New Assessment"
 msgstr "Start ny vurdering"
 
+# sjekk fjerning
 #: templates/core/quick_assessment.html:75
 msgid "Create Account for Detailed Analysis"
 msgstr "Opprett konto for detaljert analyse"
 
 #: templates/core/quick_assessment.html:88
 msgid "Immigration to Norway Assessment"
-msgstr "Vurdering for innflytting til Norge"
+msgstr "Vurdering av skatteplikt i forbindelse med innflytting til Norge"
 
 #: templates/core/quick_assessment.html:89
 msgid "Emigration from Norway Assessment"
-msgstr "Vurdering for utflytting fra Norge"
+msgstr "Vurdering av skatteplikt i forbindelse med utflytting fra Norge"
 
 #: templates/core/quick_assessment.html:90
 msgid "Income Year"
@@ -561,72 +631,96 @@ msgstr "Skriv inn antall dager (0–365)"
 
 #: templates/core/quick_assessment.html:107
 msgid "Start Treaty Questions"
-msgstr "Start spørsmål om skatteavtale"
+msgstr "Gjennomfør en vurdering etter skatteavtale"
 
-#: templates/core/quick_assessment.html
+#: templates/core/quick_assessment.html:108
 msgid "Determining Factor:"
 msgstr "Avgjørende faktor:"
 
-#: templates/core/quick_assessment.html
+#: templates/core/quick_assessment.html:109
 msgid "Recommended Next Step:"
 msgstr "Anbefalt neste steg:"
 
-#: templates/core/quick_assessment.html
-msgid "You have double tax residency. Complete a treaty assessment to determine your final tax residence."
-msgstr "Du har dobbelt skattemessig bosted. Gjennomfør en vurdering etter skatteavtale for å fastslå endelig bosted."
+#: templates/core/quick_assessment.html:110
+msgid ""
+"You have double tax residency. Complete a treaty assessment to determine "
+"your final tax residence."
+msgstr ""
+"Du anses skattemessig bosatt i begge land. Gjennomfør en vurdering etter "
+"skatteavtalen for å finne ut hvor du anses bosatt etter skatteavtalen."
 
-#: templates/core/quick_assessment.html
+#: templates/core/quick_assessment.html:111
 msgid "Start Treaty Assessment"
 msgstr "Start vurdering etter skatteavtale"
 
-#: templates/core/quick_assessment.html
+#: templates/core/quick_assessment.html:112
 msgid "Treaty Assessment Available:"
 msgstr "Vurdering etter skatteavtale er tilgjengelig:"
 
-#: templates/core/quick_assessment.html
+#: templates/core/quick_assessment.html:113
 msgid "and"
 msgstr "og"
 
-#: templates/core/quick_assessment.html
-msgid "Would you like to determine your final tax residence using treaty tie-breaker rules?"
-msgstr "Ønsker du å fastslå endelig skattemessig bosted ved hjelp av skatteavtalens tie-breaker-regler?"
+#: templates/core/quick_assessment.html:114
+msgid ""
+"Would you like to determine your final tax residence using treaty tie-"
+"breaker rules?"
+msgstr ""
+"Ønsker du å avklare skattemessig bosted ved hjelp av skatteavtalens "
+"regler?"
 
-#: templates/core/quick_assessment.html
+#: templates/core/quick_assessment.html:115
 msgid "Skip Treaty Assessment"
-msgstr "Hopp over vurdering etter skatteavtale"
+msgstr "Jeg ønsker ikke vurdering etter skatteavtale"
 
-#: templates/core/quick_assessment.html
+#: templates/core/quick_assessment.html:116
 msgid "Double Tax Residency Status"
-msgstr "Status for dobbelt skattemessig bosted"
+msgstr "Status for skattemessig bosted"
 
-#: templates/core/quick_assessment.html
-msgid "You have double tax residency. Without a treaty assessment, your final tax residence remains unclear."
-msgstr "Du har dobbelt skattemessig bosted. Uten vurdering etter skatteavtale er endelig bosted uklart."
+#: templates/core/quick_assessment.html:117
+msgid ""
+"You have double tax residency. Without a treaty assessment, your final tax "
+"residence remains unclear."
+msgstr ""
+"Du anses skattemessig bosatt i begge land. Uten vurdering etter skatteavtale er "
+"ditt endelige bosted ikke avklart."
 
-#: templates/core/quick_assessment.html
+#: templates/core/quick_assessment.html:118
 msgid "Recommendation:"
 msgstr "Anbefaling:"
 
-#: templates/core/quick_assessment.html
-msgid "Complete a treaty assessment or consult with tax professionals in both countries."
-msgstr "Gjennomfør en vurdering etter skatteavtale eller rådfør deg med skatteeksperter i begge land."
+#: templates/core/quick_assessment.html:119
+msgid ""
+"Complete a treaty assessment or consult with tax professionals in both "
+"countries."
+msgstr ""
+"Gjennomfør en vurdering etter skatteavtale eller rådfør deg med "
+"skattemyndigheter eller rådgivere for videre avklaring."
 
-#: templates/core/quick_assessment.html
+#: templates/core/quick_assessment.html:120
 msgid "Tax Treaty Assessment"
 msgstr "Vurdering etter skatteavtale"
 
-#: templates/core/quick_assessment.html
+#: templates/core/quick_assessment.html:121
 msgid "vs"
 msgstr "vs"
 
-#: templates/core/quick_assessment.html
-msgid "We'll use OECD Model Tax Convention tie-breaker rules to determine your final tax residence."
-msgstr "Vi bruker tie-breaker-reglene i OECDs mønsteravtale for å fastslå endelig skattemessig bosted."
+#: templates/core/quick_assessment.html:122
+msgid "We\\"
+msgstr ""
 
-#: templates/core/quick_assessment.html
-msgid "You have double tax residency between"
-msgstr "Du har dobbelt skattemessig bosted mellom"
-
-#: templates/core/quick_assessment.html
+#: templates/core/quick_assessment.html:123
 msgid "Click \"Start Treaty Questions\" to begin the tie-breaker analysis."
-msgstr "Klikk \"Start spørsmål om skatteavtale\" for å starte tie-breaker-analysen."
+msgstr ""
+"Klikk \"Gjennomfør en vurdering etter skatteavtale\""
+
+#: templates/core/quick_assessment.html:124
+msgid "You have double tax residency between"
+msgstr "Du anses skattemessig bosatt i begge land"
+
+#~ msgid ""
+#~ "We'll use OECD Model Tax Convention tie-breaker rules to determine your "
+#~ "final tax residence."
+#~ msgstr ""
+#~ "Vi bruker reglene i OECDs mønsteravtale for å avklare "
+#~ " bosted etter skatteavtale."
